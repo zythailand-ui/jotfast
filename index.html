@@ -80,7 +80,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card)
 .hint{background:var(--warn);color:var(--warnink);text-align:left;width:100%;border-radius:10px;padding:10px 12px;font-size:13px}
 .del{padding:4px 10px;font-size:12px;white-space:nowrap;align-self:flex-start}
 #scrim2{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:8}
-#cfm,#okp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80vw,340px);background:var(--card);border-radius:24px;padding:18px;z-index:9;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);box-sizing:border-box}
+#cfm,#okp,#calc{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80vw,340px);background:var(--card);border-radius:24px;padding:18px;z-index:9;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);box-sizing:border-box}
 #cfmT{font-weight:700;font-size:17px}
 #cfm .acts button,#okp .acts button{flex:1}
 button.lkR,button.lkG{padding-inline:12px}button.lkR{background:#f6c9c4}button.lkG{background:#bfe6c9}
@@ -128,7 +128,20 @@ textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--ca
 .chip.add{background:transparent;border:1px dashed var(--acc);color:var(--acc)}
 .acts{flex-wrap:wrap}
 #gmgr,#amgr{position:fixed;left:50%;top:calc(var(--vvt,0px) + var(--vvh,100dvh) / 2);transform:translate(-50%,-50%);width:min(88vw,400px);max-height:calc(var(--vvh,100dvh) - 24px);overflow-y:auto;background:var(--card);border-radius:24px;padding:16px;z-index:9;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);box-sizing:border-box}
-#cfm,#okp{z-index:10}
+#cfm,#okp,#calc{z-index:10}
+#calc[hidden]{display:none}
+#calc{width:min(92vw,340px)!important;padding:14px!important}
+#cEx{min-height:30px;font-size:22px;text-align:right;word-break:break-all;color:var(--mute)}
+#cRes{font-size:34px;font-weight:700;text-align:right;min-height:44px;word-break:break-all}
+#ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#ckeys button{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;font-weight:600;padding:0}
+#ckeys button.op{background:var(--soft);color:var(--acc)}
+#ckeys button.eq{background:var(--acc);color:var(--bg)}
+#ckeys button:active{opacity:.7}
+#calc .acts{display:flex;gap:8px}#calc .acts button{flex:1}
+.amtw{position:relative;flex:1 1 0;min-width:0;display:flex}.amtw input{width:100%;box-sizing:border-box;padding-right:48px}
+.calcb{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:0;background:var(--soft);color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0}
+
 #okp[hidden]{display:none}
 .item{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0}.item.on{border-color:var(--acc)}.item>.row{border:0;padding:0}
 .sel{position:relative;flex:1;min-width:0}.sel select{width:100%;padding-right:34px;appearance:none;-webkit-appearance:none;font-size:16px}.sel.typed::after{display:none}
@@ -165,6 +178,7 @@ textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--ca
 <div id="amgr" role="dialog" aria-label="จัดการบัญชี" hidden><div class="hd"><b>จัดการบัญชี</b><button class="sec" id="amclose" type="button" aria-label="ปิด">✕</button></div><label class="f" id="amgw">กลุ่ม<div class="sel"><select id="amg" aria-label="กลุ่ม"></select></div></label><div id="amlist" class="col"></div><div class="col"><input id="amnew" placeholder="ชื่อบัญชีใหม่ เช่น scb-1234" aria-label="ชื่อบัญชีใหม่"><div class="gr"><input id="amopen" inputmode="decimal" placeholder="ยอดตั้งต้น (ถ้ามี)" aria-label="ยอดตั้งต้น"><button class="pri" id="amadd" type="button">เพิ่ม</button></div></div><p class="bad" id="amsg"></p></div>
 <div id="gmgr" role="dialog" aria-label="จัดการ Group" hidden><div class="hd"><b>จัดการ Group</b><button class="sec" id="gclose" type="button" aria-label="ปิด">✕</button></div><div id="glist" class="col"></div><div class="gr"><input id="gnew" placeholder="ชื่อ Group ใหม่" aria-label="ชื่อ Group ใหม่"><button class="pri" id="gadd" type="button">เพิ่ม</button></div><p class="bad" id="gmsg"></p></div>
 <div id="pin" role="dialog" aria-modal="true" aria-label="รหัส PIN" hidden><div class="pc"><div class="logo" aria-hidden="true">🔒</div><h2 id="pT"></h2><p class="mute" id="pS"></p><div id="pdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bad" id="pErr" role="alert"></p><div id="pkeys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="fn" id="pBack">← กลับ</button><button type="button" data-k="0">0</button><button type="button" class="fn" id="pDel">⌫ ลบ</button></div><button class="lk" id="pOff" type="button" hidden>ปิดรหัส PIN</button></div></div>
+<div id="calc" role="dialog" aria-modal="true" aria-label="เครื่องคิดเลข" hidden><div id="cEx" aria-live="polite"></div><div id="cRes"></div><div id="ckeys"></div><div class="acts"><button class="sec" id="cCancel" type="button">ยกเลิก</button><button class="pri" id="cUse" type="button">ใช้ค่านี้</button></div></div>
 <div id="okp" role="alertdialog" aria-modal="true" aria-labelledby="okT" hidden><div id="okT">บันทึกเรียบร้อย ✓</div><p class="mute" id="okS"></p><div class="acts"><button class="pri" id="okDone" type="button">ตกลง</button><button class="sec" id="okMore" type="button">จดต่อ</button></div></div>
 <div id="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cfmT" hidden><div id="cfmT"></div><p class="mute" id="cfmS"></p><div class="acts"><button id="cfmYes">ลบ</button><button class="sec" id="cfmNo">ยกเลิก</button></div></div>
 <div id="sheet" role="dialog" aria-label="แชทจดรายการ" hidden>
@@ -302,7 +316,7 @@ else if(r&&Array.isArray(r.entries)){pending=[];preview(r)}
 else throw new Error('bad')}
 catch(err){if(!(err&&err.code==='not_granted'))say(h('div',{class:'warn'},'ตอนนี้อ่านข้อความไม่ได้ ลองอีกครั้งในอีกสักครู่'))}
 $('go').disabled=false;$('go').textContent='ส่ง'}
-$('go').onclick=submit;$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden)closeCfm();else closeChat()}});
+$('go').onclick=submit;$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden||!$('calc').hidden)closeCfm();else closeChat()}});
 $('chips').replaceChildren(...CHIPS.map(c=>h('button',{class:'chip',onclick:()=>{$('txt').value=c;$('txt').focus()}},c)));
 
 const MK=[['expense','จ่าย'],['income','รับ'],['lend','ให้ยืม'],['borrow','ไปยืม'],['collect','รับคืน'],['repay','จ่ายคืน'],['transfer','โอนย้ายระหว่างบัญชีตัวเอง'],['receivable','ค้างรับ (ยังไม่ได้รับเงิน)'],['payable','ค้างจ่าย (ยังไม่ได้จ่าย)'],['opening','ตั้งยอดตั้งต้น']];
@@ -328,7 +342,7 @@ const rowsVals=()=>[...rows.children].map(r=>({channel:rd(r.firstChild),amount:n
 const noLk=()=>k==='receivable'||k==='payable';
 const total=()=>noLk()?num(amtNL.value):rowsVals().reduce((a,l)=>a+l.amount,0);
 const upd=()=>{const t=total();totalNote.textContent=t>0?'รวมทั้งหมด '+fmt(t)+' บาท (ระบบรวมให้อัตโนมัติ)':'ยอดรวมจะคำนวณให้อัตโนมัติจากจำนวนที่กรอก'};
-const mkRow=(c,a,rm)=>{const r=h('div',{class:'gr'});const ai=h('input',{class:'amt',inputmode:'decimal',placeholder:'จำนวนเงิน','aria-label':'จำนวนเงิน',value:a||'',style:'font-size:18px'});ai.oninput=upd;r.append(mkSel(c,upd),ai);if(rm)r.append(h('button',{class:'sec',type:'button','aria-label':'ลบแถว',onclick:()=>{r.remove();upd()}},'✕'));return r};
+const mkRow=(c,a,rm)=>{const r=h('div',{class:'gr'});const ai=h('input',{class:'amt',inputmode:'decimal',placeholder:'จำนวนเงิน','aria-label':'จำนวนเงิน',value:a||'',style:'font-size:18px'});ai.oninput=upd;r.append(mkSel(c,upd),calcBtn(ai));if(rm)r.append(h('button',{class:'sec',type:'button','aria-label':'ลบแถว',onclick:()=>{r.remove();upd()}},'✕'));return r};
 const rebuildRows=()=>{const prev=rowsVals();rows.replaceChildren(...(prev.length?prev:[{channel:'เงินสด',amount:0}]).map((p,i)=>mkRow(p.channel,p.amount||'',i>0)));toBox.replaceChildren(mkSel(rd(toBox),()=>{}));upd()};
 const partyLab=h('span',{}),chanLab=h('span',{class:'mute'});
 let showP=false,showI=false;
@@ -339,7 +353,7 @@ const partyChip=h('button',{class:'chip',type:'button',onclick:()=>{showP=!showP
 const optRow=h('div',{class:'acts'},partyChip,itemChip);
 const addBtn=h('button',{class:'chip',type:'button',onclick:()=>{rows.append(mkRow('','',true));upd()}},'+ เพิ่มช่องทาง');
 const chanF=h('div',{class:'col'},chanLab,rows,h('div',{class:'acts'},addBtn),h('p',{class:'mute',style:'font-size:13px;margin:0'},'ไม่มีบัญชีที่ต้องการ? เพิ่มได้ที่หน้า “บัญชี” > ⚙️ จัดการบัญชี'));
-const amtF=h('label',{class:'f'},'ยอดเงิน (บาท)',amtNL);
+const amtF=h('label',{class:'f'},'ยอดเงิน (บาท)',calcBtn(amtNL));
 const toF=h('label',{class:'f'},'โอนเข้าบัญชี',toBox);
 let more=false;const draw=()=>{const mk=pr=>h('div',{class:'pair'},...pr.map(v=>h('button',{type:'button',class:'chip'+(k===v?' gsel':''),onclick:()=>{k=v;draw()}},MKX.find(x=>x[0]===v)[1])));const open=more||k==='transfer';chips.replaceChildren(...PAIRS.map(mk),h('button',{type:'button',class:'morebtn',title:'ประเภทอื่น',"aria-label":open?'ซ่อนประเภทอื่น':'ประเภทอื่น (โอนย้ายบัญชี)',onclick:()=>{if(open&&k==='transfer')k='expense';more=!open;draw()}},open?'−':'+'),...(open?[mk(['transfer'])]:[]));hint.textContent=HINT[k];
 const noL=noLk();chanF.hidden=noL;amtF.hidden=!noL;toF.hidden=k!=='transfer';
@@ -364,9 +378,28 @@ const kin=(a,b)=>norm(a).includes(norm(b))||norm(b).includes(norm(a));
 function related(i){const e=S.ev[i];if(!e||!['lend','borrow','receivable','payable'].includes(e.kind))return [];const st=(e.kind==='lend'||e.kind==='receivable')?'collect':'repay';return S.ev.map((x,j)=>j).filter(j=>j>i&&S.ev[j].g===e.g&&((S.ev[j].kind===st&&kin(S.ev[j].party,e.party))||(S.ev[j].kind==='transfer'&&String(S.ev[j].item||'').includes('วิธี A ('+e.party+')'))))}
 function delEv(i){const r=new Set([i,...related(i)]);S.ev=S.ev.filter((_,j)=>!r.has(j));delArm='';rebuild();save();render()}
 let delArm='';
-function closeCfm(){$('scrim2').hidden=true;$('cfm').hidden=true;$('okp').hidden=true}
+function closeCfm(){$('scrim2').hidden=true;$('cfm').hidden=true;$('okp').hidden=true;$('calc').hidden=true}
 function showSaved(t){$('okS').textContent=t;$('scrim2').hidden=false;$('okp').hidden=false;$('okDone').focus()}
 $('okDone').onclick=()=>{closeCfm();closeChat()};$('okMore').onclick=closeCfm;
+
+function calcEval(ex){const t=ex.match(/\d+\.?\d*|\.\d+|[+\-×÷]/g);if(!t)return null;const a=[];let i=0;
+if(t[0]==='-'||t[0]==='+'){if(t.length<2)return null;t[1]=(t[0]==='-'?'-':'')+t[1];t.shift()}
+while(i<t.length){a.push(t[i]);i++}
+const nums=[],ops=[];for(let k=0;k<a.length;k++){if(k%2===0){const v=parseFloat(a[k]);if(isNaN(v))return null;nums.push(v)}else{if(!/[+\-×÷]/.test(a[k]))return null;ops.push(a[k])}}
+if(nums.length!==ops.length+1)return null;
+for(let k=0;k<ops.length;){if(ops[k]==='×'||ops[k]==='÷'){if(ops[k]==='÷'&&nums[k+1]===0)return null;nums.splice(k,2,ops[k]==='×'?nums[k]*nums[k+1]:nums[k]/nums[k+1]);ops.splice(k,1)}else k++}
+let r=nums[0];ops.forEach((o,k)=>{r=o==='+'?r+nums[k+1]:r-nums[k+1]});return Math.round(r*100)/100}
+let calcEx='',calcCb=null;
+const calcShow=()=>{$('cEx').textContent=calcEx||'0';const v=calcEval(calcEx);$('cRes').textContent=v===null?'':'= '+v.toLocaleString('en-US',{maximumFractionDigits:2})};
+function openCalc(init,cb){calcEx=init?String(init):'';calcCb=cb;calcShow();$('scrim2').hidden=false;$('calc').hidden=false}
+function calcKey(k){if(k==='C')calcEx='';else if(k==='⌫')calcEx=calcEx.slice(0,-1);else if(k==='='){const v=calcEval(calcEx);if(v!==null)calcEx=String(v)}
+else if(/[+\-×÷]/.test(k)){if(!calcEx&&k!=='-')return;if(/[+\-×÷]$/.test(calcEx))calcEx=calcEx.slice(0,-1);calcEx+=k}
+else if(k==='.'){const last=calcEx.split(/[+\-×÷]/).pop();if(last.includes('.'))return;calcEx+=last===''?'0.':'.'}
+else calcEx+=k;calcShow()}
+$('ckeys').replaceChildren(...['C','⌫','÷','×','7','8','9','-','4','5','6','+','1','2','3','=','0','.','00'].map(k=>{const b=h('button',{type:'button',class:/[÷×\-+C⌫]/.test(k)&&k!=='00'?'op':(k==='='?'eq':'')},k==='-'?'−':k);b.onclick=()=>calcKey(k);return b}));
+$('cCancel').onclick=closeCfm;
+$('cUse').onclick=()=>{let v=calcEval(calcEx);if(v===null)v=num(calcEx);closeCfm();calcCb&&calcCb(v)};
+const calcBtn=inp=>{const b=h('button',{type:'button',class:'calcb',title:'เครื่องคิดเลข','aria-label':'เปิดเครื่องคิดเลข'});b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx=".8" fill="currentColor" stroke="none" opacity=".35"/><circle cx="9" cy="13" r=".6" fill="currentColor"/><circle cx="12" cy="13" r=".6" fill="currentColor"/><circle cx="15" cy="13" r=".6" fill="currentColor"/><circle cx="9" cy="16" r=".6" fill="currentColor"/><circle cx="12" cy="16" r=".6" fill="currentColor"/><circle cx="15" cy="16" r=".6" fill="currentColor"/><circle cx="9" cy="19" r=".6" fill="currentColor"/><circle cx="12" cy="19" r=".6" fill="currentColor"/><circle cx="15" cy="19" r=".6" fill="currentColor"/></svg>';b.onclick=()=>openCalc(inp.value,v=>{inp.value=v?String(v):'';inp.dispatchEvent(new Event('input',{bubbles:true}))});return h('div',{class:'amtw'},inp,b)};
 function askDel(i){const lg=i==='L',e=lg?null:S.ev[i],rel=lg?[]:related(i);
 $('cfmT').textContent=lg?'ล้างข้อมูลเก่าทั้งหมด?':'ลบรายการนี้?';
 $('cfmS').textContent=lg?'ข้อมูลเก่าที่จดก่อนมีปุ่มลบจะหายทั้งหมด':describe(e)+(rel.length?' · จะลบรายการที่เกี่ยวข้องอีก '+rel.length+' รายการด้วย':' · ยอดจะคำนวณใหม่');
