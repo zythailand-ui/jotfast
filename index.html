@@ -81,7 +81,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card)
 #cfm,#okp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80vw,340px);background:var(--card);border-radius:24px;padding:18px;z-index:9;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);box-sizing:border-box}
 #cfmT{font-weight:700;font-size:17px}
 #cfm .acts button,#okp .acts button{flex:1}
-button.lk{padding-inline:12px}button.lkR{background:#f6c9c4}button.lkG{background:#bfe6c9}
+button.lkR,button.lkG{padding-inline:12px}button.lkR{background:#f6c9c4}button.lkG{background:#bfe6c9}
 @media (prefers-color-scheme:dark){button.lkR{background:#7a2e28}button.lkG{background:#1f6b3a}}
 #okT{font-weight:700;font-size:18px;color:var(--acc)}
 #cfmYes{background:var(--neg);color:var(--bg);font-weight:600}
@@ -148,7 +148,7 @@ textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--ca
 <body>
 <div id="gate" role="dialog" aria-label="เข้าสู่ระบบ"><div class="gc"><div class="logo" aria-hidden="true">📒</div><h1>จดอย่างเร็ว</h1><p class="mute" id="gtxt">กำลังตรวจสอบบัญชี…</p><div class="who" id="gwho"></div><p class="bad" id="gerr"></p><div id="gauth" class="col" hidden><button class="pri" id="gG" type="button">เข้าด้วย Google</button><p class="mute" style="font-size:13px">หรือใช้อีเมล</p><input id="gem" type="email" inputmode="email" autocomplete="username" placeholder="อีเมล" aria-label="อีเมล"><input id="gpw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" aria-label="รหัสผ่าน"><div class="acts" style="justify-content:center"><button class="pri" id="gsi" type="button">เข้าสู่ระบบ</button><button class="sec" id="gsu" type="button">สมัครใหม่</button></div><button class="lk" id="gfg" type="button">ลืมรหัสผ่าน</button></div><button class="pri" id="gin" type="button" hidden>เข้าสมุดของฉัน</button><div id="gimp" class="col" hidden><p class="mute">พบข้อมูลเดิมที่จดไว้ในเครื่องนี้ ต้องการนำเข้ามาไว้ในสมุดของคุณไหม?</p><button class="pri" id="gimpY" type="button">นำเข้าข้อมูลเดิม</button><button class="sec" id="gimpN" type="button">เริ่มสมุดใหม่ที่ว่างเปล่า</button></div><p class="mute" style="font-size:13px">สมุดนี้เป็นของคุณคนเดียว ผูกกับบัญชีที่คุณเข้าสู่ระบบ คนอื่นในบ้านเข้ามาจะเห็นสมุดของเขาเอง ไม่เห็นของคุณ</p></div></div>
 <main>
-<header class="hdr"><div><h1>จดอย่างเร็ว</h1><p class="mute">พิมพ์เหมือนคุยกัน แล้วให้ AI จัดรายการให้</p><p class="mute"><span id="who"></span><button class="lk" id="out" type="button">ออกจากระบบ</button> <button class="lk" id="pinBtn" type="button">🔓 ตั้งรหัส PIN</button> <span id="sync" class="mute" role="status"></span></p></div><div class="sw" id="theme" role="group" aria-label="โหมดสี"><button type="button" data-t="dark" aria-label="โหมดมืด">🌙</button><button type="button" data-t="light" aria-label="โหมดสว่าง">☀️</button></div></header>
+<header class="hdr"><div><h1>จดอย่างเร็ว</h1><p class="mute">พิมพ์เหมือนคุยกัน แล้วให้ AI จัดรายการให้</p><p class="mute"><span id="who"></span><button class="lk" id="out" type="button">ออกจากระบบ</button> <button class="lk" id="lockNow" type="button" hidden>🔒 ล็อคหน้าจอ</button> <button class="lk" id="pinBtn" type="button">⚙ ตั้งรหัส PIN</button> <span id="sync" class="mute" role="status"></span></p></div><div class="sw" id="theme" role="group" aria-label="โหมดสี"><button type="button" data-t="dark" aria-label="โหมดมืด">🌙</button><button type="button" data-t="light" aria-label="โหมดสว่าง">☀️</button></div></header>
 <div id="ro" role="alert" hidden>บัญชีนี้ดูได้อย่างเดียว บันทึกไม่ได้ ให้เจ้าของลิงก์ปรับสิทธิ์เป็น “ผู้ร่วมใช้งาน (Contributor)”</div>
 <div class="gbar" id="gbar"></div>
 <nav class="tabs" role="tablist" id="nav"><button class="tab" role="tab" data-p="accounts">บัญชี</button><button class="tab" role="tab" data-p="list">รายการ</button><button class="tab" role="tab" data-p="dashboard">Dashboard</button></nav>
@@ -503,7 +503,7 @@ const enter0=()=>{g('gate').hidden=true;setSync('');rebuild();render()};
 let PIN=null,pinCb=null,pinMode='',pinBuf='',pinTmp='',pinFail=0,pinLockUntil=0,hiddenAt=0,pinRelock=false;
 const sha=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let x=5381;for(const c of t)x=(x*33^c.charCodeAt(0))>>>0;return 'f'+x}};
 const loadPin=async()=>{try{const d=await colRef().doc('pin').get();PIN=d.exists&&d.data()&&d.data().h?d.data():null}catch(e){PIN=null}};
-const pinLabel=()=>{g('pinBtn').textContent=PIN?'🔒 PIN เปิดอยู่':'🔓 ตั้งรหัส PIN'};
+const pinLabel=()=>{g('pinBtn').textContent=PIN?'⚙ เปลี่ยน/ปิด PIN':'⚙ ตั้งรหัส PIN';g('lockNow').hidden=!PIN};
 const pinDots=()=>[...g('pdots').children].forEach((d,i)=>d.classList.toggle('on',i<pinBuf.length));
 const pinErr=m=>{g('pErr').textContent=m;g('pin').classList.remove('shake');void g('pin').offsetWidth;g('pin').classList.add('shake')};
 function pinUpd(){const T={verify:['กรอกรหัส PIN 6 หลักเพื่อเข้าสมุด','เพื่อความปลอดภัยของข้อมูลและยอดเงิน'],old:['กรอกรหัส PIN ปัจจุบัน','เพื่อเปลี่ยนหรือปิดรหัส PIN'],set1:['ตั้งรหัส PIN 6 หลัก','ใช้เปิดสมุดทุกครั้งที่เข้าแอป'],set2:['กรอกรหัสอีกครั้ง','เพื่อยืนยันรหัส PIN']}[pinMode];g('pT').textContent=T[0];g('pS').textContent=T[1];g('pErr').textContent='';g('pOff').hidden=!(pinMode==='set1'&&PIN);pinDots()}
@@ -522,6 +522,7 @@ g('pkeys').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)pinKey(b.
 g('pDel').onclick=()=>{pinBuf=pinBuf.slice(0,-1);pinDots()};
 g('pBack').onclick=()=>{if(pinMode==='verify'&&pinRelock){g('pin').hidden=true;g('out').click()}else g('pin').hidden=true};
 g('pOff').onclick=async()=>{try{await colRef().doc('pin').delete();PIN=null;pinLabel();g('pin').hidden=true;showSaved('ปิดรหัส PIN แล้ว')}catch(e){pinErr('ปิดรหัสไม่สำเร็จ ลองใหม่')}};
+g('lockNow').onclick=()=>{if(PIN){pinRelock=true;pinShow('verify',null)}};
 g('pinBtn').onclick=()=>{if(PIN)pinShow('old',null);else pinShow('set1',null)};
 document.addEventListener('keydown',e=>{if(g('pin').hidden)return;if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')g('pDel').click()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(PIN&&loaded&&g('gate').hidden&&g('pin').hidden&&hiddenAt&&Date.now()-hiddenAt>300000){pinRelock=true;pinShow('verify',null)}});
