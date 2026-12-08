@@ -131,6 +131,7 @@ textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--ca
 #gmgr,#amgr{position:fixed;left:50%;top:calc(var(--vvt,0px) + var(--vvh,100dvh) / 2);transform:translate(-50%,-50%);width:min(88vw,400px);max-height:calc(var(--vvh,100dvh) - 24px);overflow-y:auto;background:var(--card);border-radius:24px;padding:16px;z-index:9;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);box-sizing:border-box}
 #cfm,#okp,#calc{z-index:10}
 #calc[hidden]{display:none}
+.gbox{margin-bottom:10px}
 .ktitle{font-size:40px;line-height:1;margin:-12px 24px -12px 0;position:relative;top:7px;color:var(--acc);white-space:nowrap;text-align:right}
 .ktitle.long{font-size:32px}
 html,body,button,a,label,select,input{touch-action:manipulation}
@@ -187,8 +188,8 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 <div id="fabs"><button class="pri" id="fab">💬 จดด้วย Ai</button><button class="pri" id="fabM">✍️ จดแบบ manual</button></div>
 <div id="scrim" hidden></div>
 <div id="scrim2" hidden></div>
-<div id="amgr" role="dialog" aria-label="จัดการบัญชี" hidden><div class="hd"><b>จัดการบัญชี</b><button class="sec" id="amclose" type="button" aria-label="ปิด">✕</button></div><label class="f" id="amgw">กลุ่ม<div class="sel"><select id="amg" aria-label="กลุ่ม"></select></div></label><div id="amlist" class="col"></div><div class="col"><input id="amnew" placeholder="ชื่อบัญชีใหม่ เช่น scb-1234" aria-label="ชื่อบัญชีใหม่"><div class="gr"><input id="amopen" inputmode="decimal" placeholder="ยอดตั้งต้น (ถ้ามี)" aria-label="ยอดตั้งต้น"><button class="pri" id="amadd" type="button">เพิ่ม</button></div></div><p class="bad" id="amsg"></p></div>
-<div id="gmgr" role="dialog" aria-label="จัดการ Group" hidden><div class="hd"><b>จัดการ Group</b><button class="sec" id="gclose" type="button" aria-label="ปิด">✕</button></div><div id="glist" class="col"></div><div class="gr"><input id="gnew" placeholder="ชื่อ Group ใหม่" aria-label="ชื่อ Group ใหม่"><button class="pri" id="gadd" type="button">เพิ่ม</button></div><p class="bad" id="gmsg"></p></div>
+<div id="amgr" role="dialog" aria-label="จัดการบัญชี" hidden><div class="hd"><b>จัดการบัญชี</b><button class="sec" id="amclose" type="button" aria-label="ปิด">✕</button></div><label class="f" id="amgw">บัญชี<div class="sel"><select id="amg" aria-label="บัญชี"></select></div></label><div id="amlist" class="col"></div><div class="col"><input id="amnew" placeholder="ชื่อบัญชีใหม่ เช่น scb-1234" aria-label="ชื่อบัญชีใหม่"><div class="gr"><input id="amopen" inputmode="decimal" placeholder="ยอดตั้งต้น (ถ้ามี)" aria-label="ยอดตั้งต้น"><button class="pri" id="amadd" type="button">เพิ่ม</button></div></div><p class="bad" id="amsg"></p></div>
+<div id="gmgr" role="dialog" aria-label="จัดการ บัญชี" hidden><div class="hd"><b>จัดการ บัญชี</b><button class="sec" id="gclose" type="button" aria-label="ปิด">✕</button></div><div id="glist" class="col"></div><div class="gr"><input id="gnew" placeholder="ชื่อ บัญชี ใหม่" aria-label="ชื่อ บัญชี ใหม่"><button class="pri" id="gadd" type="button">เพิ่ม</button></div><p class="bad" id="gmsg"></p></div>
 <div id="pin" role="dialog" aria-modal="true" aria-label="รหัส PIN" hidden><div class="pc"><div class="logo" aria-hidden="true">🔒</div><h2 id="pT"></h2><p class="mute" id="pS"></p><div id="pdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bad" id="pErr" role="alert"></p><div id="pkeys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="fn" id="pBack">← กลับ</button><button type="button" data-k="0">0</button><button type="button" class="fn" id="pDel">⌫ ลบ</button></div><button class="lk" id="pOff" type="button" hidden>ปิดรหัส PIN</button></div></div>
 <div id="calc" role="dialog" aria-modal="true" aria-label="เครื่องคิดเลข" hidden><div id="cEx" aria-live="polite"></div><div id="cRes"></div><div id="ckeys"></div><div class="acts"><button class="sec" id="cCancel" type="button">ยกเลิก</button><button class="pri" id="cUse" type="button">ใช้ค่านี้</button></div></div>
 <div id="okp" role="alertdialog" aria-modal="true" aria-labelledby="okT" hidden><div id="okT">บันทึกเรียบร้อย ✓</div><p class="mute" id="okS"></p><div class="acts"><button class="pri" id="okDone" type="button">ตกลง</button><button class="sec" id="okMore" type="button">จดต่อ</button></div></div>
@@ -275,8 +276,8 @@ const d=h('div',{class:'det'},h('p',{class:'mute'},(rc?'ยอดที่ได
 chk();return d}
 function render(){
 renderGbar();renderDash();
-$('gbadge').textContent=gf==='all'?'ทุกกลุ่มรวมกัน':gname(gf);
-$('accts').replaceChildren(...vis().flatMap(g=>{const b=GS[g.id].bal;return [...(gf==='all'?[h('p',{class:'mute'},g.name)]:[]),...Object.keys(b).map(k=>h('div',{class:'row'},h('span',{},k),h('b',{class:b[k]<0?'neg':''},fmt(b[k]))))]}));
+$('gbadge').textContent=gf==='all'?'ทุกบัญชีรวมกัน':gname(gf);
+$('accts').replaceChildren(...vis().flatMap(g=>{const b=GS[g.id].bal;const rs=Object.keys(b).map(k=>h('div',{class:'row'},h('span',{},k),h('b',{class:b[k]<0?'neg':''},fmt(b[k]))));return gf==='all'?[h('div',{class:'item gbox'},h('p',{style:'margin:0 0 6px;font-weight:800;font-size:26px;line-height:1.2;color:var(--ink)'},g.name),...rs)]:rs}));
 const open=vis().flatMap(g=>GS[g.id].fut.map((f,i)=>({f,gid:g.id,i}))).filter(x=>x.f.total-x.f.done>0);
 const grp=(type,title)=>{const l=open.filter(x=>x.f.type===type);const t=l.reduce((a,x)=>a+x.f.total-x.f.done,0);
 return [h('div',{class:'row'},h('b',{},title),h('b',{},fmt(t))),...l.flatMap(({f,gid,i})=>{const key=gid+'#'+i,on=openSel===key;return [h('div',{class:'item'+(on?' on':'')},h('div',{class:'row',role:'button',tabindex:'0','aria-expanded':String(on),style:'cursor:pointer',onclick:()=>{openSel=on?'':key;render()},onkeydown:ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openSel=on?'':key;render()}}},h('span',{},(f.party||'-')+(f.item?' · '+f.item:''),h('br'),h('span',{class:'tag'},f.done>0?'รับ/จ่ายบางส่วน':'hold'),f.principal?h('span',{class:'tag'},'เงินต้น'):'',gf==='all'?h('span',{class:'tag'},gname(gid)):'',f.due?h('span',{class:'mute'},'กำหนด '+f.due):''),h('span',{},fmt(f.total-f.done)+' / '+fmt(f.total)+(on?' ▴':' ›'))),...(on?[settlePanel(f,gid,i)]:[]))]})]};
@@ -311,9 +312,9 @@ const closeChat=()=>{$('scrim').hidden=true;$('sheet').hidden=true;$('msheet').h
 function preview(r){
 const es=r.entries.map(e=>({...e,amount:Number(e.amount),d:/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')?e.date:'',g:resolveG(e.group)}));
 if(!es.length||!es.every(valid)){pending=[];return say(h('div',{class:'warn'},'ผมจัดรายการนี้ยังไม่ได้ ลองพิมพ์ใหม่ให้ครบ เช่น ยอด และเงินสดหรือโอนบัญชีไหน'))}
-const showCard=()=>{const bubble=say(h('div',{},h('b',{},'ผมเข้าใจว่า (ตรวจก่อนบันทึก)'),...es.map(e=>h('p',{class:'row'},describe(e)+' · กลุ่ม '+gname(e.g))),h('div',{class:'acts'},h('button',{class:'pri',onclick:()=>{add(es);save();render();bubble.querySelector('.acts').remove();say('บันทึกแล้ว ✓')}},'บันทึก'),h('button',{class:'sec',onclick:()=>{bubble.querySelector('.acts').remove();say('ยกเลิกแล้ว')}},'ยกเลิก'))))};
+const showCard=()=>{const bubble=say(h('div',{},h('b',{},'ผมเข้าใจว่า (ตรวจก่อนบันทึก)'),...es.map(e=>h('p',{class:'row'},describe(e)+' · บัญชี '+gname(e.g))),h('div',{class:'acts'},h('button',{class:'pri',onclick:()=>{add(es);save();render();bubble.querySelector('.acts').remove();say('บันทึกแล้ว ✓')}},'บันทึก'),h('button',{class:'sec',onclick:()=>{bubble.querySelector('.acts').remove();say('ยกเลิกแล้ว')}},'ยกเลิก'))))};
 const miss=es.filter(e=>!e.g);
-if(miss.length){const q=say(h('div',{},h('b',{},'ลงในกลุ่มไหน?'),h('div',{class:'acts'},...S.groups.map(g=>h('button',{class:'chip',type:'button',onclick:()=>{q.querySelector('.acts').remove();mine(g.name);miss.forEach(e=>{e.g=g.id});showCard()}},g.name)))));return}
+if(miss.length){const q=say(h('div',{},h('b',{},'ลงในบัญชีไหน?'),h('div',{class:'acts'},...S.groups.map(g=>h('button',{class:'chip',type:'button',onclick:()=>{q.querySelector('.acts').remove();mine(g.name);miss.forEach(e=>{e.g=g.id});showCard()}},g.name)))));return}
 showCard()}
 async function submit(){
 const text=$('txt').value.trim();if(!text)return;mine(text);$('txt').value='';
@@ -342,7 +343,7 @@ const HINT={opening:'ตั้งยอดเงินที่มีอยู�
 const IN=['income','borrow','collect','opening'],NEED=['expense','income','lend','borrow','collect','repay','receivable','payable'];
 let k='expense';
 const num=v=>Number(String(v).replace(/,/g,''))||0;
-const gsel=h('select',{'aria-label':'กลุ่ม'},...S.groups.map(g=>h('option',{value:g.id},g.name)));gsel.value=gf!=='all'?gf:S.groups[0].id;
+const gsel=h('select',{'aria-label':'บัญชี'},...S.groups.map(g=>h('option',{value:g.id},g.name)));gsel.value=gf!=='all'?gf:S.groups[0].id;
 const amtNL=h('input',{inputmode:'decimal',placeholder:'0','aria-label':'ยอดเงิน',style:'font-size:22px;padding:12px'}),party=h('input',{placeholder:'เช่น สมศักดิ์, วาสนา, บิ๊กซี, โลตัส'}),item=h('input',{placeholder:'เล่าถึงรายละเอียด'}),dt=h('input',{type:'date',value:today(),'aria-label':'วันที่'});
 const chips=h('div',{class:'acts'}),hint=h('p',{class:'mute'}),msg=h('div',{class:'bad'}),totalNote=h('p',{class:'mute',style:'font-size:13px;margin:0;text-align:right'});
 const chans=gid=>[...new Set(['เงินสด',...Object.keys((GS[gid||gsel.value]||EMPTY()).bal)])];
@@ -351,8 +352,8 @@ const mkSel=(val,onch,gid)=>{const cs=chans(gid);if(val&&!cs.includes(val))cs.pu
 const sel=h('select',{'aria-label':'ช่องทาง'},...cs.map(c=>h('option',{value:c},c)));sel.value=val&&cs.includes(val)?val:cs[0];sel.onchange=onch;box.append(sel);
 return box};
 const rows=h('div',{class:'col'}),toBox=h('div',{});
-const toG=h('select',{'aria-label':'โอนเข้ากลุ่ม'},...S.groups.map(g=>h('option',{value:g.id},g.name)));toG.value=gsel.value;let toTouched=false;toG.onchange=()=>{toTouched=true;rebuildRows()};
-const gLab=h('span',{},'ลงในกลุ่ม');
+const toG=h('select',{'aria-label':'โอนเข้าบัญชี'},...S.groups.map(g=>h('option',{value:g.id},g.name)));toG.value=gsel.value;let toTouched=false;toG.onchange=()=>{toTouched=true;rebuildRows()};
+const gLab=h('span',{},'ลงในบัญชี');
 const gF=h('label',{class:'f'},gLab,h('div',{class:'sel'},gsel)),dateF=h('label',{class:'f'},'วันที่',dt);
 const rowsVals=()=>[...rows.children].map(r=>({channel:rd(r.firstChild),amount:num((r.querySelector('.amt')||{}).value)}));
 const noLk=()=>k==='receivable'||k==='payable';
@@ -370,9 +371,9 @@ const optRow=h('div',{class:'acts'},partyChip,itemChip);
 const addBtn=h('button',{class:'chip',type:'button',onclick:()=>{rows.append(mkRow('','',true));upd()}},'+ เพิ่มช่องทาง');
 const chanF=h('div',{class:'col'},chanLab,rows,h('div',{class:'acts'},addBtn),h('p',{class:'mute',style:'font-size:13px;margin:0'},'ไม่มีบัญชีที่ต้องการ? เพิ่มได้ที่หน้า “บัญชี” > ⚙️ จัดการบัญชี'));
 const amtF=h('label',{class:'f'},'ยอดเงิน (บาท)',calcBtn(amtNL));
-const toGF=h('label',{class:'f'},'โอนเข้ากลุ่ม',h('div',{class:'sel'},toG));toGF.hidden=S.groups.length<2;
+const toGF=h('label',{class:'f'},'โอนเข้าบัญชี',h('div',{class:'sel'},toG));toGF.hidden=S.groups.length<2;
 const toF=h('div',{class:'col'},toGF,h('label',{class:'f'},'โอนเข้าบัญชี',toBox));
-let more=false;const draw=()=>{const mk=pr=>h('div',{class:'pair'},...pr.map(v=>h('button',{type:'button',class:'chip'+(k===v?' gsel':''),onclick:()=>{k=v;draw()}},MKX.find(x=>x[0]===v)[1])));const open=more||k==='transfer';chips.replaceChildren(...PAIRS.map(mk),h('button',{type:'button',class:'morebtn',title:'ประเภทอื่น',"aria-label":open?'ซ่อนประเภทอื่น':'ประเภทอื่น (โอนย้ายบัญชี)',onclick:()=>{if(open&&k==='transfer')k='expense';more=!open;draw()}},open?'−':'+'),...(open?[mk(['transfer'])]:[]));gLab.textContent=k==='transfer'?'โอนออกจากกลุ่ม':'ลงในกลุ่ม';{const man=$('manual');if(gF.parentNode===man)man.insertBefore(gF,k==='transfer'?chanF:dateF)}$('msheet').dataset.tone=({expense:'out',lend:'out',repay:'out',payable:'out',income:'in',borrow:'in',collect:'in',receivable:'in'})[k]||'';hint.style.cssText='display:flex;align-items:center;gap:10px';hint.replaceChildren(h('span',{style:'flex:1;min-width:0'},HINT[k]),h('b',{class:'ktitle'+(MKX.find(x=>x[0]===k)[1].length>8?' long':'')},MKX.find(x=>x[0]===k)[1]));
+let more=false;const draw=()=>{const mk=pr=>h('div',{class:'pair'},...pr.map(v=>h('button',{type:'button',class:'chip'+(k===v?' gsel':''),onclick:()=>{k=v;draw()}},MKX.find(x=>x[0]===v)[1])));const open=more||k==='transfer';chips.replaceChildren(...PAIRS.map(mk),h('button',{type:'button',class:'morebtn',title:'ประเภทอื่น',"aria-label":open?'ซ่อนประเภทอื่น':'ประเภทอื่น (โอนย้ายบัญชี)',onclick:()=>{if(open&&k==='transfer')k='expense';more=!open;draw()}},open?'−':'+'),...(open?[mk(['transfer'])]:[]));gLab.textContent=k==='transfer'?'โอนออกจากบัญชี':'ลงในบัญชี';{const man=$('manual');if(gF.parentNode===man)man.insertBefore(gF,k==='transfer'?chanF:dateF)}$('msheet').dataset.tone=({expense:'out',lend:'out',repay:'out',payable:'out',income:'in',borrow:'in',collect:'in',receivable:'in'})[k]||'';hint.style.cssText='display:flex;align-items:center;gap:10px';hint.replaceChildren(h('span',{style:'flex:1;min-width:0'},HINT[k]),h('b',{class:'ktitle'+(MKX.find(x=>x[0]===k)[1].length>8?' long':'')},MKX.find(x=>x[0]===k)[1]));
 const noL=noLk();chanF.hidden=noL;amtF.hidden=!noL;toF.hidden=k!=='transfer';
 chanLab.textContent=k==='opening'?'ยอดนี้อยู่ที่บัญชีหรือช่องทางไหน':IN.includes(k)?'เงินเข้าที่ช่องทางไหน':k==='transfer'?'โอนออกจากบัญชีไหน':'จ่ายจากช่องทางไหน';
 partyLab.textContent=NEED.includes(k)?'ชื่อคน/ร้าน (จำเป็น)':'ชื่อคน/ร้าน (ถ้ามี)';
@@ -468,11 +469,11 @@ function paintTheme(){const c=curTheme();document.querySelectorAll('#theme butto
 document.querySelectorAll('#theme button').forEach(b=>{b.onclick=()=>{document.documentElement.setAttribute('data-theme',b.dataset.t);try{localStorage.setItem('jot-theme',b.dataset.t)}catch(e){}paintTheme()}});
 paintTheme();
 function renderGbar(){const mk=(id,t)=>h('button',{class:'chip'+(gf===id?' gsel':''),type:'button',onclick:()=>{gf=id;save();render()}},t);
-$('gbar').replaceChildren(mk('all','ทั้งหมด'),...S.groups.map(g=>mk(g.id,g.name)),h('button',{class:'chip add',type:'button',onclick:openGroups},'+ จัดการ Group'))}
+$('gbar').replaceChildren(mk('all','ทั้งหมด'),...S.groups.map(g=>mk(g.id,g.name)),h('button',{class:'chip add',type:'button',onclick:openGroups},'+ จัดการ บัญชี'))}
 function renderGroups(){$('gmsg').textContent='';
-$('glist').replaceChildren(...S.groups.map(g=>{const inp=h('input',{value:g.name,'aria-label':'ชื่อ Group'});
-inp.onchange=()=>{const v=inp.value.trim();if(!v||S.groups.some(x=>x.id!==g.id&&norm(x.name)===norm(v))){inp.value=g.name;$('gmsg').textContent='ชื่อว่างหรือซ้ำกับ Group อื่น';return}g.name=v;save();render()};
-const del=h('button',{class:'sec',type:'button','aria-label':'ลบ Group '+g.name,onclick:()=>askGroupDel(g.id)},'ลบ');if(S.groups.length<2)del.disabled=true;
+$('glist').replaceChildren(...S.groups.map(g=>{const inp=h('input',{value:g.name,'aria-label':'ชื่อ บัญชี'});
+inp.onchange=()=>{const v=inp.value.trim();if(!v||S.groups.some(x=>x.id!==g.id&&norm(x.name)===norm(v))){inp.value=g.name;$('gmsg').textContent='ชื่อว่างหรือซ้ำกับ บัญชี อื่น';return}g.name=v;save();render()};
+const del=h('button',{class:'sec',type:'button','aria-label':'ลบ บัญชี '+g.name,onclick:()=>askGroupDel(g.id)},'ลบ');if(S.groups.length<2)del.disabled=true;
 const hd=h('span',{class:'drag',title:'กดค้างแล้วลากเพื่อย้ายลำดับ','aria-label':'ลากเพื่อย้ายลำดับ '+g.name},'⠿');
 const row=h('div',{class:'gr grow','data-id':g.id},hd,inp,del);
 hd.onpointerdown=ev=>{ev.preventDefault();row.classList.add('dragging');const box=$('glist');
@@ -482,15 +483,15 @@ document.addEventListener('pointermove',mv);document.addEventListener('pointerup
 return row}))}
 function openGroups(){$('scrim').hidden=false;$('gmgr').hidden=false;renderGroups()}
 function askGroupDel(id){const to=S.groups.find(g=>g.id!==id);if(!to)return;
-$('cfmT').textContent='ลบ Group '+gname(id)+'?';
-$('cfmS').textContent='รายการและยอดของ Group นี้ (ถ้ามี) จะย้ายไปอยู่ใน '+to.name+' ไม่หายไป';
+$('cfmT').textContent='ลบ บัญชี '+gname(id)+'?';
+$('cfmS').textContent='รายการและยอดของ บัญชี นี้ (ถ้ามี) จะย้ายไปอยู่ใน '+to.name+' ไม่หายไป';
 $('cfmYes').onclick=()=>{closeCfm();delGroup(id)};
 $('scrim2').hidden=false;$('cfm').hidden=false;$('cfmNo').focus()}
 function delGroup(id){const to=S.groups.find(g=>g.id!==id).id;S.ev.forEach(e=>{if(e.g===id)e.g=to});
 const a=JSON.parse(JSON.stringify(S.bases[to]||EMPTY())),b=S.bases[id]||EMPTY();Object.keys(b.bal).forEach(k=>{a.bal[k]=(a.bal[k]||0)+b.bal[k]});a.inc+=b.inc;a.exp+=b.exp;a.fut=a.fut.concat(b.fut);S.bases[to]=a;
 S.groups=S.groups.filter(g=>g.id!==id);delete S.bases[id];if(gf===id)gf='all';rebuild();save();render();renderGroups()}
 $('gclose').onclick=closeChat;
-$('gadd').onclick=()=>{const v=$('gnew').value.trim();if(!v)return;if(S.groups.some(g=>norm(g.name)===norm(v))){$('gmsg').textContent='มี Group ชื่อนี้แล้ว';return}
+$('gadd').onclick=()=>{const v=$('gnew').value.trim();if(!v)return;if(S.groups.some(g=>norm(g.name)===norm(v))){$('gmsg').textContent='มี บัญชี ชื่อนี้แล้ว';return}
 const id='g'+Date.now().toString(36);S.groups.push({id,name:v});S.bases[id]=EMPTY();GS[id]=EMPTY();$('gnew').value='';save();render();renderGroups()};
 let ag='',delAcct='';
 const openTotal=(g,a)=>((S.bases[g]&&S.bases[g].bal[a])||0)+S.ev.reduce((t,e)=>t+(e.g===g&&e.kind==='opening'?(e.lines||[]).reduce((x,l)=>x+(l.channel===a?Number(l.amount)||0:0),0):0),0);
