@@ -53,6 +53,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px
 #fab[hidden]{display:none!important}
 #fabs{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:5}
 #fabs button{padding:14px 20px;border-radius:28px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#fab:disabled{opacity:.55;background:var(--soft);color:var(--mute);box-shadow:none}
 #fabM{background:var(--warnink);color:var(--bg)}
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:6}
 #sheet,#msheet{position:fixed;left:50%;top:calc(var(--vvt,0px) + var(--vvh,100dvh) / 2);transform:translate(-50%,-50%);width:min(88vw,460px);height:min(max(52dvh,380px),calc(var(--vvh,100dvh) - 24px));background:var(--bg);border-radius:28px;border:1px solid var(--line);box-shadow:0 8px 32px rgba(0,0,0,.4);z-index:7;display:flex;flex-direction:column;padding:14px;gap:8px;box-sizing:border-box}
@@ -488,7 +489,7 @@ rebuild();render();
 (async()=>{const g=id=>document.getElementById(id);
 const stop=m=>{g('gtxt').textContent=m;g('gin').hidden=true;g('gauth').hidden=true};
 const EMPTY0=()=>({bal:{'เงินสด':0},inc:0,exp:0,fut:[],log:[]});
-if(!window.AI_ENDPOINT)g('fab').hidden=true;
+if(!window.AI_ENDPOINT){g('fab').disabled=true;g('fab').textContent='💬 จดด้วย Ai · ยังไม่เปิดใช้';g('fab').title='ยังไม่เปิดใช้งาน AI บนเว็บนี้'}
 let api;try{api=await window.__fb}catch(e){stop(e&&e.message==='nocfg'?'ยังไม่ได้ใส่ค่า Firebase config ในไฟล์ (ดูบรรทัดบนสุดของ <script>)':'โหลด Firebase ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วเปิดใหม่อีกครั้ง');return}
 window.__api=api;DB=true;
 const errTh=e=>{const c=(e&&e.code)||'';return({'auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/missing-password':'ใส่รหัสผ่านด้วย','auth/weak-password':'รหัสผ่านสั้นไป ใช้อย่างน้อย 6 ตัว','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว ลองกด เข้าสู่ระบบ','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ไม่พบอีเมลนี้','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่แล้วลองใหม่','auth/network-request-failed':'อินเทอร์เน็ตมีปัญหา','auth/popup-closed-by-user':'','auth/unauthorized-domain':'โดเมนนี้ยังไม่ได้อนุญาตใน Firebase Auth (Authorized domains)'})[c]??'เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้ง'};
