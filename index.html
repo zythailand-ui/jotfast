@@ -283,7 +283,7 @@ return [h('div',{class:'row'},h('b',{},title),h('b',{},fmt(t))),...l.flatMap(({f
 $('future').replaceChildren(...(open.length?[...grp('receive','จะได้รับ'),...grp('pay','ต้องจ่าย')]:[h('p',{class:'mute'},'ยังไม่มี')]));
 renderLog();renderHints()}
 const lineTxt=e=>(e.lines||[]).map(l=>l.channel+' '+fmt(l.amount)).join(' + ');
-const describe=e=>LABEL[e.kind]+' '+[e.party,e.item].filter(Boolean).join(' · ')+' '+fmt(e.amount)+(e.kind==='transfer'?' จาก '+lineTxt(e)+' ไป '+e.to:(e.lines&&e.lines.length?' ('+lineTxt(e)+')':''));
+const describe=e=>LABEL[e.kind]+' '+[e.party,e.item].filter(Boolean).join(' · ')+' '+fmt(e.amount)+(e.kind==='transfer'?' จาก '+lineTxt(e)+(e.tg&&e.tg!==e.g?' ('+gname(e.g)+')':'')+' ไป '+e.to+(e.tg&&e.tg!==e.g?' ('+gname(e.tg)+')':''):(e.lines&&e.lines.length?' ('+lineTxt(e)+')':''));
 const valid=e=>KINDS.includes(e.kind)&&Number(e.amount)>0&&(['receivable','payable'].includes(e.kind)||(Array.isArray(e.lines)&&e.lines.length&&e.lines.every(l=>l.channel&&Number(l.amount)>0)&&Math.abs(e.lines.reduce((a,l)=>a+Number(l.amount),0)-Number(e.amount))<0.01))&&(e.kind!=='transfer'||!!e.to);
 function apply(e){
 const amt=Number(e.amount);const bal=(n,d)=>{S.bal[n]=(S.bal[n]||0)+d};
@@ -294,7 +294,7 @@ const k=e.kind;
 if(k==='income'){lines(1);S.inc+=amt}
 else if(k==='expense'){lines(-1);S.exp+=amt}
 else if(k==='opening'){lines(1)}
-else if(k==='transfer'){lines(-1);bal(e.to,amt);e.lines.forEach(l=>{let m=Number(l.amount);S.fut.forEach(f=>{if(f.type==='receive'&&f.principal&&f.rcv&&m>0){const t=Math.min(m,f.rcv[l.channel]||0);if(t>0){f.rcv[l.channel]-=t;f.rcv[e.to]=(f.rcv[e.to]||0)+t;m-=t}}})})}
+else if(k==='transfer'){lines(-1);const xg=e.tg&&e.tg!==e.g&&GS[e.tg];if(xg){xg.bal[e.to]=(xg.bal[e.to]||0)+amt}else{bal(e.to,amt);e.lines.forEach(l=>{let m=Number(l.amount);S.fut.forEach(f=>{if(f.type==='receive'&&f.principal&&f.rcv&&m>0){const t=Math.min(m,f.rcv[l.channel]||0);if(t>0){f.rcv[l.channel]-=t;f.rcv[e.to]=(f.rcv[e.to]||0)+t;m-=t}}})})}}
 else if(k==='lend'){lines(-1);const f=addFut('receive',true);f.src=f.src||[];e.lines.forEach(l=>{const s=f.src.find(x=>x.channel===l.channel);if(s)s.amount+=Number(l.amount);else f.src.push({channel:l.channel,amount:Number(l.amount)})})}
 else if(k==='borrow'){lines(1);addFut('pay',true)}
 else if(k==='receivable'){addFut('receive',false)}
@@ -345,18 +345,21 @@ const num=v=>Number(String(v).replace(/,/g,''))||0;
 const gsel=h('select',{'aria-label':'กลุ่ม'},...S.groups.map(g=>h('option',{value:g.id},g.name)));gsel.value=gf!=='all'?gf:S.groups[0].id;
 const amtNL=h('input',{inputmode:'decimal',placeholder:'0','aria-label':'ยอดเงิน',style:'font-size:22px;padding:12px'}),party=h('input',{placeholder:'เช่น สมศักดิ์, วาสนา, บิ๊กซี, โลตัส'}),item=h('input',{placeholder:'เล่าถึงรายละเอียด'}),dt=h('input',{type:'date',value:today(),'aria-label':'วันที่'});
 const chips=h('div',{class:'acts'}),hint=h('p',{class:'mute'}),msg=h('div',{class:'bad'}),totalNote=h('p',{class:'mute',style:'font-size:13px;margin:0;text-align:right'});
-const chans=()=>[...new Set(['เงินสด',...Object.keys((GS[gsel.value]||EMPTY()).bal)])];
+const chans=gid=>[...new Set(['เงินสด',...Object.keys((GS[gid||gsel.value]||EMPTY()).bal)])];
 const rd=el=>{const x=el&&el.querySelector('select,input');const v=x?x.value.trim():'';return v==='__new'?'':v};
-const mkSel=(val,onch)=>{const cs=chans();if(val&&!cs.includes(val))cs.push(val);const box=h('div',{class:'sel'});
+const mkSel=(val,onch,gid)=>{const cs=chans(gid);if(val&&!cs.includes(val))cs.push(val);const box=h('div',{class:'sel'});
 const sel=h('select',{'aria-label':'ช่องทาง'},...cs.map(c=>h('option',{value:c},c)));sel.value=val&&cs.includes(val)?val:cs[0];sel.onchange=onch;box.append(sel);
 return box};
 const rows=h('div',{class:'col'}),toBox=h('div',{});
+const toG=h('select',{'aria-label':'โอนเข้ากลุ่ม'},...S.groups.map(g=>h('option',{value:g.id},g.name)));toG.value=gsel.value;let toTouched=false;toG.onchange=()=>{toTouched=true;rebuildRows()};
+const gLab=h('span',{},'ลงในกลุ่ม');
+const gF=h('label',{class:'f'},gLab,h('div',{class:'sel'},gsel)),dateF=h('label',{class:'f'},'วันที่',dt);
 const rowsVals=()=>[...rows.children].map(r=>({channel:rd(r.firstChild),amount:num((r.querySelector('.amt')||{}).value)}));
 const noLk=()=>k==='receivable'||k==='payable';
 const total=()=>noLk()?num(amtNL.value):rowsVals().reduce((a,l)=>a+l.amount,0);
 const upd=()=>{const t=total();totalNote.textContent=t>0?'รวมทั้งหมด '+fmt(t)+' บาท (ระบบรวมให้อัตโนมัติ)':'ยอดรวมจะคำนวณให้อัตโนมัติจากจำนวนที่กรอก'};
 const mkRow=(c,a,rm)=>{const r=h('div',{class:'gr'});const ai=h('input',{class:'amt',inputmode:'decimal',placeholder:'จำนวนเงิน','aria-label':'จำนวนเงิน',value:a||'',style:'font-size:18px'});ai.oninput=upd;r.append(mkSel(c,upd),calcBtn(ai));if(rm)r.append(h('button',{class:'sec',type:'button','aria-label':'ลบแถว',onclick:()=>{r.remove();upd()}},'✕'));return r};
-const rebuildRows=()=>{const prev=rowsVals();rows.replaceChildren(...(prev.length?prev:[{channel:'เงินสด',amount:0}]).map((p,i)=>mkRow(p.channel,p.amount||'',i>0)));toBox.replaceChildren(mkSel(rd(toBox),()=>{}));upd()};
+const rebuildRows=()=>{if(!toTouched)toG.value=gsel.value;const prev=rowsVals();rows.replaceChildren(...(prev.length?prev:[{channel:'เงินสด',amount:0}]).map((p,i)=>mkRow(p.channel,p.amount||'',i>0)));const tv=rd(toBox);toBox.replaceChildren(mkSel(chans(toG.value).includes(tv)?tv:'',()=>{},toG.value));upd()};
 const partyLab=h('span',{}),chanLab=h('span',{class:'mute'});
 let showP=false,showI=false;
 const partyMode=()=>NEED.includes(k)?'req':'none';
@@ -367,8 +370,9 @@ const optRow=h('div',{class:'acts'},partyChip,itemChip);
 const addBtn=h('button',{class:'chip',type:'button',onclick:()=>{rows.append(mkRow('','',true));upd()}},'+ เพิ่มช่องทาง');
 const chanF=h('div',{class:'col'},chanLab,rows,h('div',{class:'acts'},addBtn),h('p',{class:'mute',style:'font-size:13px;margin:0'},'ไม่มีบัญชีที่ต้องการ? เพิ่มได้ที่หน้า “บัญชี” > ⚙️ จัดการบัญชี'));
 const amtF=h('label',{class:'f'},'ยอดเงิน (บาท)',calcBtn(amtNL));
-const toF=h('label',{class:'f'},'โอนเข้าบัญชี',toBox);
-let more=false;const draw=()=>{const mk=pr=>h('div',{class:'pair'},...pr.map(v=>h('button',{type:'button',class:'chip'+(k===v?' gsel':''),onclick:()=>{k=v;draw()}},MKX.find(x=>x[0]===v)[1])));const open=more||k==='transfer';chips.replaceChildren(...PAIRS.map(mk),h('button',{type:'button',class:'morebtn',title:'ประเภทอื่น',"aria-label":open?'ซ่อนประเภทอื่น':'ประเภทอื่น (โอนย้ายบัญชี)',onclick:()=>{if(open&&k==='transfer')k='expense';more=!open;draw()}},open?'−':'+'),...(open?[mk(['transfer'])]:[]));$('msheet').dataset.tone=({expense:'out',lend:'out',repay:'out',payable:'out',income:'in',borrow:'in',collect:'in',receivable:'in'})[k]||'';hint.style.cssText='display:flex;align-items:center;gap:10px';hint.replaceChildren(h('span',{style:'flex:1;min-width:0'},HINT[k]),h('b',{class:'ktitle'+(MKX.find(x=>x[0]===k)[1].length>8?' long':'')},MKX.find(x=>x[0]===k)[1]));
+const toGF=h('label',{class:'f'},'โอนเข้ากลุ่ม',h('div',{class:'sel'},toG));toGF.hidden=S.groups.length<2;
+const toF=h('div',{class:'col'},toGF,h('label',{class:'f'},'โอนเข้าบัญชี',toBox));
+let more=false;const draw=()=>{const mk=pr=>h('div',{class:'pair'},...pr.map(v=>h('button',{type:'button',class:'chip'+(k===v?' gsel':''),onclick:()=>{k=v;draw()}},MKX.find(x=>x[0]===v)[1])));const open=more||k==='transfer';chips.replaceChildren(...PAIRS.map(mk),h('button',{type:'button',class:'morebtn',title:'ประเภทอื่น',"aria-label":open?'ซ่อนประเภทอื่น':'ประเภทอื่น (โอนย้ายบัญชี)',onclick:()=>{if(open&&k==='transfer')k='expense';more=!open;draw()}},open?'−':'+'),...(open?[mk(['transfer'])]:[]));gLab.textContent=k==='transfer'?'โอนออกจากกลุ่ม':'ลงในกลุ่ม';{const man=$('manual');if(gF.parentNode===man)man.insertBefore(gF,k==='transfer'?chanF:dateF)}$('msheet').dataset.tone=({expense:'out',lend:'out',repay:'out',payable:'out',income:'in',borrow:'in',collect:'in',receivable:'in'})[k]||'';hint.style.cssText='display:flex;align-items:center;gap:10px';hint.replaceChildren(h('span',{style:'flex:1;min-width:0'},HINT[k]),h('b',{class:'ktitle'+(MKX.find(x=>x[0]===k)[1].length>8?' long':'')},MKX.find(x=>x[0]===k)[1]));
 const noL=noLk();chanF.hidden=noL;amtF.hidden=!noL;toF.hidden=k!=='transfer';
 chanLab.textContent=k==='opening'?'ยอดนี้อยู่ที่บัญชีหรือช่องทางไหน':IN.includes(k)?'เงินเข้าที่ช่องทางไหน':k==='transfer'?'โอนออกจากบัญชีไหน':'จ่ายจากช่องทางไหน';
 partyLab.textContent=NEED.includes(k)?'ชื่อคน/ร้าน (จำเป็น)':'ชื่อคน/ร้าน (ถ้ามี)';
@@ -378,12 +382,12 @@ const saveManual=()=>{msg.textContent='';const noL=noLk();
 let ls=[];if(!noL){ls=rowsVals().filter(l=>l.amount>0||l.channel);if(!ls.length)return msg.textContent='ใส่จำนวนเงินก่อน';if(ls.some(l=>!l.channel))return msg.textContent='เลือกช่องทางเงินให้ครบทุกแถว';if(ls.some(l=>!(l.amount>0)))return msg.textContent='ใส่จำนวนเงินให้ครบทุกแถว'}
 const t=noL?num(amtNL.value):ls.reduce((a,l)=>a+l.amount,0);
 if(!(t>0))return msg.textContent='ใส่จำนวนเงินก่อน';
-const e={kind:k,party:(partyMode()==='req'||(partyMode()==='opt'&&showP))?party.value.trim():'',item:(itemMode()==='opt'&&showI)?item.value.trim():'',amount:t,lines:ls,to:k==='transfer'?rd(toBox):'',d:dt.value||today(),g:gsel.value};
+const e={kind:k,party:(partyMode()==='req'||(partyMode()==='opt'&&showP))?party.value.trim():'',item:(itemMode()==='opt'&&showI)?item.value.trim():'',amount:t,lines:ls,to:k==='transfer'?rd(toBox):'',d:dt.value||today(),g:gsel.value,...(k==='transfer'&&toG.value!==gsel.value?{tg:toG.value}:{})};
 if(NEED.includes(k)&&!e.party)return msg.textContent='ใส่ชื่อคนหรือร้านด้วย';
 if(!valid(e))return msg.textContent=k==='transfer'&&!e.to?'เลือกบัญชีปลายทางด้วย':'ข้อมูลยังไม่ครบ';
 add([e]);save();render();buildManual('');toTop();showSaved(describe(e))};
 gsel.onchange=rebuildRows;amtNL.oninput=upd;
-$('manual').replaceChildren(note?h('div',{class:'ok'},note):'',h('span',{class:'mute'},'1) เลือกประเภท'),chips,hint,chanF,amtF,toF,partyF,optRow,itemF,h('label',{class:'f'},'วันที่',dt),h('label',{class:'f'},'ลงในกลุ่ม',h('div',{class:'sel'},gsel)),totalNote,msg,h('button',{class:'pri',type:'button',onclick:saveManual},'บันทึก'));
+$('manual').replaceChildren(note?h('div',{class:'ok'},note):'',h('span',{class:'mute'},'1) เลือกประเภท'),chips,hint,chanF,amtF,toF,partyF,optRow,itemF,gF,dateF,totalNote,msg,h('button',{class:'pri',type:'button',onclick:saveManual},'บันทึก'));
 rebuildRows();draw()}
 function rebuild(){GS={};S.groups.forEach(g=>{GS[g.id]=JSON.parse(JSON.stringify((S.bases&&S.bases[g.id])||EMPTY()))});S.ev.forEach(ev=>{if(!GS[ev.g])ev.g=S.groups[0].id;withG(ev.g,()=>{const i0=S.inc,x0=S.exp;apply(ev);ev.ci=S.inc-i0;ev.ce=S.exp-x0})});S.groups.forEach(g=>(S.accts[g.id]||[]).forEach(n=>{if(!(n in GS[g.id].bal))GS[g.id].bal[n]=0}))}
 function add(es,g){es.forEach(e=>{e.g=e.g||g||S.groups[0].id;withG(e.g,()=>{const i0=S.inc,x0=S.exp;apply(e);e.ci=S.inc-i0;e.ce=S.exp-x0});e.d=e.d||today();S.ev.push(e)})}
@@ -420,8 +424,11 @@ $('cfmYes').onclick=()=>{closeCfm();if(lg){S.groups.forEach(g=>{S.bases[g.id]=EM
 $('scrim2').hidden=false;$('cfm').hidden=false;$('cfmNo').focus()}
 $('cfmNo').onclick=closeCfm;$('scrim2').onclick=closeCfm;
 function renderLog(){
-const rows=S.ev.map((e,i)=>({e,i})).filter(x=>gf==='all'||x.e.g===gf).reverse().map(({e,i})=>{const rel=related(i),armed=delArm===String(i);
-return h('div',{class:'col'},h('div',{class:'row'},h('span',{},(gf==='all'?'['+gname(e.g)+'] ':'')+(e.d?e.d.slice(8)+'/'+e.d.slice(5,7)+' ':'')+describe(e)),h('button',{class:'sec del','aria-label':'ลบรายการ',onclick:()=>askDel(i)},'ลบ')))});
+const rows=S.ev.map((e,i)=>({e,i})).filter(x=>gf==='all'||x.e.g===gf||x.e.tg===gf).reverse().flatMap(({e,i})=>{const x=e.kind==='transfer'&&e.tg&&e.tg!==e.g,dd=e.d?e.d.slice(8)+'/'+e.d.slice(5,7)+' ':'',pn=[e.party,e.item].filter(Boolean).join(' · ');
+const sides=x&&gf==='all'?['out','in']:[''];
+return sides.map(sd=>{let tx;if(sd==='out')tx='[โอนออก] '+(pn?pn+' ':'')+fmt(e.amount)+' จาก '+lineTxt(e)+' ไป '+e.to+' ('+gname(e.tg)+')';else if(sd==='in')tx='[โอนเข้า] '+(pn?pn+' ':'')+fmt(e.amount)+' เข้า '+e.to+' จาก '+lineTxt(e)+' ('+gname(e.g)+')';else tx=describe(e);
+const pre=sd==='in'?'['+gname(e.tg)+'] ':gf==='all'?'['+gname(e.g)+'] ':(e.tg&&e.tg===gf&&e.g!==gf?'[โอนเข้า] ':'');
+return h('div',{class:'col'},h('div',{class:'row'},h('span',{},pre+dd+tx),h('button',{class:'sec del','aria-label':'ลบรายการ',onclick:()=>askDel(i)},'ลบ')))})});
 const old=S.legacy&&S.legacy.length?[h('p',{class:'mute'},'ข้อมูลเก่า (ก่อนมีปุ่มลบ) ลบทีละรายการไม่ได้'),...S.legacy.map(x=>h('p',{class:'mute'},x)),h('div',{class:'acts'},h('button',{class:'sec del',onclick:()=>askDel('L')},'ล้างข้อมูลเก่า'))]:[];
 $('log').replaceChildren(...(rows.length||old.length?[...rows,...old]:[h('p',{class:'mute'},'ยังไม่มีรายการ')]))}
 let dashMode='d',dashRef='';
@@ -433,7 +440,7 @@ function shiftKey(k,m,n){if(m==='y')return String(+k+n);const p=k.split('-').map
 const TH=(k,o)=>{const p=k.split('-').map(Number);return new Date(p[0],(p[1]||1)-1,p[2]||1).toLocaleDateString('th-TH',o)};
 const lab=(k,m)=>m==='y'?String(+k+543):m==='m'?TH(k,{month:'long',year:'numeric'}):TH(k,{day:'numeric',month:'short',year:'numeric'});
 const slab=(k,m)=>m==='y'?String(+k+543).slice(2):m==='m'?TH(k,{month:'short'}):String(+k.slice(8));
-const sumFor=(k,m)=>S.ev.reduce((a,e)=>{if((gf==='all'||e.g===gf)&&keyOf(e.d||'',m)===k){a.i+=e.ci||0;a.x+=e.ce||0;a.n++}return a},{i:0,x:0,n:0});
+const sumFor=(k,m)=>S.ev.reduce((a,e)=>{if((gf==='all'||e.g===gf||e.tg===gf)&&keyOf(e.d||'',m)===k){a.i+=e.ci||0;a.x+=e.ce||0;a.n++}return a},{i:0,x:0,n:0});
 function renderDash(){
 if(!dashRef)dashRef=today();
 const m=dashMode,key=keyOf(dashRef,m),t=sumFor(key,m),N=m==='d'?7:m==='m'?6:5;
@@ -492,8 +499,8 @@ const unl=new Set(),lkey=(g,a)=>g+'|'+a,isLk=(g,a)=>!unl.has(lkey(g,a));
 const lockBtn=(g,a)=>{const l=isLk(g,a);return h('button',{class:'sec lk '+(l?'lkR':'lkG'),type:'button','aria-label':(l?'ปลดล็อค ':'ล็อค ')+a,title:l?'ล็อคอยู่ แตะเพื่อปลดล็อค':'ปลดล็อคอยู่ แตะเพื่อล็อค',onclick:()=>{l?unl.add(lkey(g,a)):unl.delete(lkey(g,a));renderAm()}},l?'🔒':'🔓')};
 const relock=(g,a)=>unl.delete(lkey(g,a));
 const openRow=(g,a)=>{const inp=h('input',{inputmode:'decimal',value:openTotal(g,a)?String(openTotal(g,a)):'',placeholder:'0','aria-label':'ยอดตั้งต้น '+a});inp.readOnly=isLk(g,a);inp.style.opacity=inp.readOnly?'.6':'';inp.onchange=()=>{setOpening(g,a,num(inp.value));relock(g,a);renderAm()};return h('div',{class:'gr'},h('span',{class:'mute',style:'align-self:center;white-space:nowrap'},'ยอดตั้งต้น'),inp)};
-const acctRefs=(g,a)=>{let n=0;S.ev.forEach(e=>{if(e.g!==g)return;if((e.lines||[]).some(l=>l.channel===a)||e.to===a)n++});const b=S.bases[g]||EMPTY();if(Math.abs(b.bal[a]||0)>0)n++;(b.fut||[]).forEach(f=>{if((f.src||[]).some(x=>x.channel===a)||(f.rcv&&f.rcv[a]))n++});return n};
-function renameAcct(g,o,nw){S.ev.forEach(e=>{if(e.g!==g)return;(e.lines||[]).forEach(l=>{if(l.channel===o)l.channel=nw});if(e.to===o)e.to=nw});
+const acctRefs=(g,a)=>{let n=0;S.ev.forEach(e=>{if((e.g===g&&(e.lines||[]).some(l=>l.channel===a))||((e.tg||e.g)===g&&e.to===a))n++});const b=S.bases[g]||EMPTY();if(Math.abs(b.bal[a]||0)>0)n++;(b.fut||[]).forEach(f=>{if((f.src||[]).some(x=>x.channel===a)||(f.rcv&&f.rcv[a]))n++});return n};
+function renameAcct(g,o,nw){S.ev.forEach(e=>{if(e.g===g)(e.lines||[]).forEach(l=>{if(l.channel===o)l.channel=nw});if((e.tg||e.g)===g&&e.to===o)e.to=nw});
 const b=S.bases[g];if(b){if(o in b.bal){b.bal[nw]=(b.bal[nw]||0)+b.bal[o];delete b.bal[o]}(b.fut||[]).forEach(f=>{(f.src||[]).forEach(x=>{if(x.channel===o)x.channel=nw});if(f.rcv&&o in f.rcv){f.rcv[nw]=(f.rcv[nw]||0)+f.rcv[o];delete f.rcv[o]}})}
 const a=(S.accts[g]||[]).filter(x=>x!==o);if(!a.includes(nw))a.push(nw);S.accts[g]=a;rebuild();save();render()}
 function dropAcct(g,a){S.accts[g]=(S.accts[g]||[]).filter(x=>x!==a);const b=S.bases[g];if(b&&a in b.bal)delete b.bal[a];rebuild();save();render()}
