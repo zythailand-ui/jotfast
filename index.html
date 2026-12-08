@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>จดอย่างเร็ว</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="จดอย่างเร็ว"><meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
@@ -74,6 +74,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px
 #chatpane{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
 .col{display:flex;flex-direction:column;gap:6px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+html,body,button,a,label,div,span,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 .pl{display:flex;gap:6px}.pl input{flex:1;min-width:0}.pl input:first-child{flex:1.3}
 .ok{color:var(--acc);font-size:13px}.bad{color:var(--neg);font-size:13px}
@@ -132,6 +133,8 @@ textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--ca
 #calc[hidden]{display:none}
 .ktitle{font-size:40px;line-height:1;margin:-12px 24px -12px 0;position:relative;top:7px;color:var(--acc);white-space:nowrap;text-align:right}
 .ktitle.long{font-size:32px}
+html,body,button,a,label,select,input{touch-action:manipulation}
+button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #msheet[data-tone="out"]{--bg:#fdecea;--soft:#f8d5d0;--acc:#c0392b;--line:#efcbc6}
 #msheet[data-tone="in"]{--bg:#eaf6ee;--soft:#d2ebdb;--acc:#1b7a4a;--line:#c4e0ce}
 :root[data-theme="dark"] #msheet[data-tone="out"]{--bg:#2b1917;--card:#35201e;--soft:#4d2724;--acc:#ff8a7a;--line:#4d2f2c}
