@@ -130,6 +130,7 @@ textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--ca
 #gmgr,#amgr{position:fixed;left:50%;top:calc(var(--vvt,0px) + var(--vvh,100dvh) / 2);transform:translate(-50%,-50%);width:min(88vw,400px);max-height:calc(var(--vvh,100dvh) - 24px);overflow-y:auto;background:var(--card);border-radius:24px;padding:16px;z-index:9;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);box-sizing:border-box}
 #cfm,#okp,#calc{z-index:10}
 #calc[hidden]{display:none}
+@media (prefers-color-scheme:dark){.calcb{background:#6b2823;color:#ff9e94}}
 #calc{width:min(92vw,340px)!important;padding:14px!important}
 #cEx{min-height:30px;font-size:22px;text-align:right;word-break:break-all;color:var(--mute)}
 #cRes{font-size:34px;font-weight:700;text-align:right;min-height:44px;word-break:break-all}
@@ -140,7 +141,7 @@ textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--ca
 #ckeys button:active{opacity:.7}
 #calc .acts{display:flex;gap:8px}#calc .acts button{flex:1}
 .amtw{position:relative;flex:1 1 0;min-width:0;display:flex}.amtw input{width:100%;box-sizing:border-box;padding-right:48px}
-.calcb{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:0;background:var(--soft);color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0}
+.calcb{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:0;background:#fbd9d4;color:#c62828;display:flex;align-items:center;justify-content:center;padding:0}
 
 #okp[hidden]{display:none}
 .item{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0}.item.on{border-color:var(--acc)}.item>.row{border:0;padding:0}
