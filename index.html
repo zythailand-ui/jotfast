@@ -130,6 +130,14 @@ textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--ca
 #gmgr,#amgr{position:fixed;left:50%;top:calc(var(--vvt,0px) + var(--vvh,100dvh) / 2);transform:translate(-50%,-50%);width:min(88vw,400px);max-height:calc(var(--vvh,100dvh) - 24px);overflow-y:auto;background:var(--card);border-radius:24px;padding:16px;z-index:9;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);box-sizing:border-box}
 #cfm,#okp,#calc{z-index:10}
 #calc[hidden]{display:none}
+.ktitle{font-size:40px;line-height:1;margin:-12px 24px -12px 0;position:relative;top:7px;color:var(--acc);white-space:nowrap;text-align:right}
+.ktitle.long{font-size:32px}
+#msheet[data-tone="out"]{--bg:#fdecea;--soft:#f8d5d0;--acc:#c0392b;--line:#efcbc6}
+#msheet[data-tone="in"]{--bg:#eaf6ee;--soft:#d2ebdb;--acc:#1b7a4a;--line:#c4e0ce}
+:root[data-theme="dark"] #msheet[data-tone="out"]{--bg:#2b1917;--card:#35201e;--soft:#4d2724;--acc:#ff8a7a;--line:#4d2f2c}
+:root[data-theme="dark"] #msheet[data-tone="in"]{--bg:#14261c;--card:#1b3025;--soft:#1f3f2d;--acc:#5fd08f;--line:#2c4a38}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #msheet[data-tone="out"]{--bg:#2b1917;--card:#35201e;--soft:#4d2724;--acc:#ff8a7a;--line:#4d2f2c}:root:not([data-theme="light"]) #msheet[data-tone="in"]{--bg:#14261c;--card:#1b3025;--soft:#1f3f2d;--acc:#5fd08f;--line:#2c4a38}}
+
 @media (prefers-color-scheme:dark){.calcb{background:#6b2823;color:#ff9e94}}
 #calc{width:min(92vw,340px)!important;padding:14px!important}
 #cEx{min-height:30px;font-size:22px;text-align:right;word-break:break-all;color:var(--mute)}
@@ -321,7 +329,8 @@ $('go').onclick=submit;$('fab').onclick=openChat;$('close').onclick=closeChat;$(
 $('chips').replaceChildren(...CHIPS.map(c=>h('button',{class:'chip',onclick:()=>{$('txt').value=c;$('txt').focus()}},c)));
 
 const MK=[['expense','จ่าย'],['income','รับ'],['lend','ให้ยืม'],['borrow','ไปยืม'],['collect','รับคืน'],['repay','จ่ายคืน'],['transfer','โอนย้ายระหว่างบัญชีตัวเอง'],['receivable','ค้างรับ (ยังไม่ได้รับเงิน)'],['payable','ค้างจ่าย (ยังไม่ได้จ่าย)'],['opening','ตั้งยอดตั้งต้น']];
-const openManual=()=>{$('sheet').hidden=true;$('scrim').hidden=false;$('msheet').hidden=false;buildManual()};
+const toTop=()=>{const f=()=>{$('manual').scrollTop=0;$('msheet').scrollTop=0};f();requestAnimationFrame(f);setTimeout(f,60)};
+const openManual=()=>{$('sheet').hidden=true;$('scrim').hidden=false;$('msheet').hidden=false;buildManual();toTop()};
 $('fabM').onclick=openManual;$('mclose').onclick=closeChat;
 function buildManual(note){
 const MKX=[['expense','จ่ายเงิน'],['income','รับเงิน'],['lend','ให้ยืม'],['collect','รับคืน'],['borrow','ไปยืม'],['repay','จ่ายคืน'],['receivable','ค้างรับ'],['payable','ค้างจ่าย'],['transfer','โอนย้ายบัญชี']];
@@ -356,7 +365,7 @@ const addBtn=h('button',{class:'chip',type:'button',onclick:()=>{rows.append(mkR
 const chanF=h('div',{class:'col'},chanLab,rows,h('div',{class:'acts'},addBtn),h('p',{class:'mute',style:'font-size:13px;margin:0'},'ไม่มีบัญชีที่ต้องการ? เพิ่มได้ที่หน้า “บัญชี” > ⚙️ จัดการบัญชี'));
 const amtF=h('label',{class:'f'},'ยอดเงิน (บาท)',calcBtn(amtNL));
 const toF=h('label',{class:'f'},'โอนเข้าบัญชี',toBox);
-let more=false;const draw=()=>{const mk=pr=>h('div',{class:'pair'},...pr.map(v=>h('button',{type:'button',class:'chip'+(k===v?' gsel':''),onclick:()=>{k=v;draw()}},MKX.find(x=>x[0]===v)[1])));const open=more||k==='transfer';chips.replaceChildren(...PAIRS.map(mk),h('button',{type:'button',class:'morebtn',title:'ประเภทอื่น',"aria-label":open?'ซ่อนประเภทอื่น':'ประเภทอื่น (โอนย้ายบัญชี)',onclick:()=>{if(open&&k==='transfer')k='expense';more=!open;draw()}},open?'−':'+'),...(open?[mk(['transfer'])]:[]));hint.textContent=HINT[k];
+let more=false;const draw=()=>{const mk=pr=>h('div',{class:'pair'},...pr.map(v=>h('button',{type:'button',class:'chip'+(k===v?' gsel':''),onclick:()=>{k=v;draw()}},MKX.find(x=>x[0]===v)[1])));const open=more||k==='transfer';chips.replaceChildren(...PAIRS.map(mk),h('button',{type:'button',class:'morebtn',title:'ประเภทอื่น',"aria-label":open?'ซ่อนประเภทอื่น':'ประเภทอื่น (โอนย้ายบัญชี)',onclick:()=>{if(open&&k==='transfer')k='expense';more=!open;draw()}},open?'−':'+'),...(open?[mk(['transfer'])]:[]));$('msheet').dataset.tone=({expense:'out',lend:'out',repay:'out',payable:'out',income:'in',borrow:'in',collect:'in',receivable:'in'})[k]||'';hint.style.cssText='display:flex;align-items:center;gap:10px';hint.replaceChildren(h('span',{style:'flex:1;min-width:0'},HINT[k]),h('b',{class:'ktitle'+(MKX.find(x=>x[0]===k)[1].length>8?' long':'')},MKX.find(x=>x[0]===k)[1]));
 const noL=noLk();chanF.hidden=noL;amtF.hidden=!noL;toF.hidden=k!=='transfer';
 chanLab.textContent=k==='opening'?'ยอดนี้อยู่ที่บัญชีหรือช่องทางไหน':IN.includes(k)?'เงินเข้าที่ช่องทางไหน':k==='transfer'?'โอนออกจากบัญชีไหน':'จ่ายจากช่องทางไหน';
 partyLab.textContent=NEED.includes(k)?'ชื่อคน/ร้าน (จำเป็น)':'ชื่อคน/ร้าน (ถ้ามี)';
@@ -369,7 +378,7 @@ if(!(t>0))return msg.textContent='ใส่จำนวนเงินก่อ�
 const e={kind:k,party:(partyMode()==='req'||(partyMode()==='opt'&&showP))?party.value.trim():'',item:(itemMode()==='opt'&&showI)?item.value.trim():'',amount:t,lines:ls,to:k==='transfer'?rd(toBox):'',d:dt.value||today(),g:gsel.value};
 if(NEED.includes(k)&&!e.party)return msg.textContent='ใส่ชื่อคนหรือร้านด้วย';
 if(!valid(e))return msg.textContent=k==='transfer'&&!e.to?'เลือกบัญชีปลายทางด้วย':'ข้อมูลยังไม่ครบ';
-add([e]);save();render();buildManual('');showSaved(describe(e))};
+add([e]);save();render();buildManual('');toTop();showSaved(describe(e))};
 gsel.onchange=rebuildRows;amtNL.oninput=upd;
 $('manual').replaceChildren(note?h('div',{class:'ok'},note):'',h('span',{class:'mute'},'1) เลือกประเภท'),chips,hint,chanF,amtF,toF,partyF,optRow,itemF,h('label',{class:'f'},'วันที่',dt),h('label',{class:'f'},'ลงในกลุ่ม',h('div',{class:'sel'},gsel)),totalNote,msg,h('button',{class:'pri',type:'button',onclick:saveManual},'บันทึก'));
 rebuildRows();draw()}
