@@ -132,6 +132,7 @@ textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--ca
 #cfm,#okp,#calc{z-index:10}
 #calc[hidden]{display:none}
 .gbox{margin-bottom:10px}
+.tot{background:var(--soft);border-radius:16px;padding:10px 14px;margin:8px 0 12px}.tot .row{border:0;padding:3px 0;align-items:baseline}.tot .row b{font-size:20px}.tot .row.sm b{font-size:16px;font-weight:600}.tot .row.sm span{color:var(--mute);font-size:14px}.tot .row span{font-weight:700}
 .ktitle{font-size:40px;line-height:1;margin:-12px 24px -12px 0;position:relative;top:7px;color:var(--acc);white-space:nowrap;text-align:right}
 .ktitle.long{font-size:32px}
 html,body,button,a,label,select,input{touch-action:manipulation}
@@ -181,7 +182,7 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 <div class="gbar" id="gbar"></div>
 <nav class="tabs" role="tablist" id="nav"><button class="tab" role="tab" data-p="accounts">บัญชี</button><button class="tab" role="tab" data-p="list">รายการ</button><button class="tab" role="tab" data-p="dashboard">Dashboard</button></nav>
 <div id="pg-dashboard" hidden><section class="card" id="dash"></section></div>
-<div id="pg-accounts"><section class="card"><div class="row"><h2>ยอดแต่ละบัญชี</h2><span class="tag" id="gbadge"></span></div><div id="accts"></div><div class="acts"><button class="chip" id="amgrBtn" type="button">⚙️ จัดการบัญชี</button></div><div id="hints" class="col" style="margin-top:8px"></div></section>
+<div id="pg-accounts"><section class="card"><div class="row"><h2>ยอดแต่ละบัญชี</h2><span class="tag" id="gbadge"></span></div><div id="tot"></div><div id="accts"></div><div class="acts"><button class="chip" id="amgrBtn" type="button">⚙️ จัดการบัญชี</button></div><div id="hints" class="col" style="margin-top:8px"></div></section>
 </div>
 <div id="pg-list" hidden><section class="card"><h2>รายการในอนาคต</h2><div id="future"></div></section>
 <section class="card"><h2>ล่าสุด</h2><div id="log"></div></section></div>
@@ -277,6 +278,8 @@ chk();return d}
 function render(){
 renderGbar();renderDash();
 $('gbadge').textContent=gf==='all'?'ทุกบัญชีรวมกัน':gname(gf);
+{const gs=vis();const asset=gs.reduce((a,g)=>a+Object.values(GS[g.id].bal).reduce((x,y)=>x+y,0),0);let rc=0,py=0;gs.forEach(g=>GS[g.id].fut.forEach(f=>{const r=f.total-f.done;if(r>0){if(f.type==='receive')rc+=r;else py+=r}}));const exp=asset+rc-py;
+$('tot').replaceChildren(h('div',{class:'tot'},h('div',{class:'row'},h('span',{},'สินทรัพย์รวม'),h('b',{class:asset<0?'neg':''},fmt(asset))),h('div',{class:'row'},h('span',{},'สินทรัพย์รวมคาดว่า'),h('b',{class:exp<0?'neg':''},fmt(exp))),h('div',{class:'row sm'},h('span',{},'ค้างรับ'),h('b',{},'+'+fmt(rc))),h('div',{class:'row sm'},h('span',{},'ค้างจ่าย'),h('b',{},'−'+fmt(py)))))}
 $('accts').replaceChildren(...vis().flatMap(g=>{const b=GS[g.id].bal;const rs=Object.keys(b).map(k=>h('div',{class:'row'},h('span',{},k),h('b',{class:b[k]<0?'neg':''},fmt(b[k]))));return gf==='all'?[h('div',{class:'item gbox'},h('p',{style:'margin:0 0 6px;font-weight:800;font-size:26px;line-height:1.2;color:var(--ink)'},g.name),...rs)]:rs}));
 const open=vis().flatMap(g=>GS[g.id].fut.map((f,i)=>({f,gid:g.id,i}))).filter(x=>x.f.total-x.f.done>0);
 const grp=(type,title)=>{const l=open.filter(x=>x.f.type===type);const t=l.reduce((a,x)=>a+x.f.total-x.f.done,0);
