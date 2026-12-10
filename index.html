@@ -65,7 +65,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px
 .me{align-self:flex-end;background:var(--acc);color:var(--onacc);border-bottom-right-radius:4px}
 .ai{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
 .ai .row{padding:2px 0}
-#box{display:flex;gap:8px;align-items:flex-end}
+#box{display:flex;gap:8px;align-items:flex-end}#attBtn{padding:10px 12px;min-height:44px}#attPrev{display:flex;align-items:center;gap:8px;margin:0 0 8px}#attPrev[hidden]{display:none}#attPrev img{height:56px;width:56px;object-fit:cover;border-radius:10px;border:1.5px solid var(--line)}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:6px}
 .tab{flex:1;background:var(--line);color:var(--ink);border-radius:10px;padding:8px}
@@ -200,7 +200,8 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 <div id="chatpane">
 <div id="msgs" aria-live="polite"></div>
 <div id="chips"></div>
-<div id="box"><textarea id="txt" rows="1" placeholder="เช่น จ่ายชวนชม 2000 สด 600 โอน kbank 1400" aria-label="พิมพ์รายการ"></textarea><button class="pri" id="go">ส่ง</button></div>
+<div id="attPrev" hidden></div>
+<div id="box"><button class="sec" id="attBtn" type="button" aria-label="แนบรูปสลิปหรือใบเสร็จ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button><input type="file" id="attF" accept="image/*" hidden><textarea id="txt" rows="1" placeholder="เช่น จ่ายชวนชม 2000 สด 600 โอน kbank 1400" aria-label="พิมพ์รายการ"></textarea><button class="pri" id="go">ส่ง</button></div>
 </div>
 </div>
 <div id="msheet" role="dialog" aria-label="จดแบบ manual" hidden>
@@ -319,25 +320,30 @@ const showCard=()=>{const bubble=say(h('div',{},h('b',{},'ผมเข้าใ�
 const miss=es.filter(e=>!e.g);
 if(miss.length){const q=say(h('div',{},h('b',{},'ลงในบัญชีไหน?'),h('div',{class:'acts'},...S.groups.map(g=>h('button',{class:'chip',type:'button',onclick:()=>{q.querySelector('.acts').remove();mine(g.name);miss.forEach(e=>{e.g=g.id});showCard()}},g.name)))));return}
 showCard()}
+let ATT='';
+function attShow(){const b=$('attPrev');if(!ATT){b.hidden=true;b.replaceChildren();return}const im=h('img',{src:'data:image/jpeg;base64,'+ATT,alt:'รูปแนบ'});b.replaceChildren(im,h('button',{class:'sec',type:'button','aria-label':'เอารูปออก',onclick:()=>{ATT='';attShow()}},'✕'));b.hidden=false}
+function attLoad(f){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const M=1400,r=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ATT=c.toDataURL('image/jpeg',0.82).split(',')[1];URL.revokeObjectURL(u);attShow()};im.onerror=()=>{URL.revokeObjectURL(u);say(h('div',{class:'warn'},'เปิดรูปนี้ไม่ได้ ลองรูปอื่น (JPG/PNG)'))};im.src=u}
 function aiKeyCard(){const cur=(()=>{try{return localStorage.getItem('jot-ai-key')||''}catch(e){return ''}})();const inp=h('input',{type:'password',placeholder:'วาง key ที่ขึ้นต้นด้วย sk-ant-','aria-label':'API key',autocomplete:'off',style:'width:100%'});const m=h('p',{class:'mute',style:'margin:6px 0 0'});
 const save=h('button',{class:'pri',type:'button',onclick:()=>{const v=inp.value.trim();if(!/^sk-ant-/.test(v)){m.textContent='key ต้องขึ้นต้นด้วย sk-ant-';return}try{localStorage.setItem('jot-ai-key',v)}catch(e){m.textContent='เครื่องนี้เก็บ key ไม่ได้ (ปิดโหมดส่วนตัวแล้วลองใหม่)';return}b.remove();say('บันทึก key แล้ว ✓ พิมพ์รายการได้เลย')}},'บันทึก');
 const del=h('button',{class:'sec',type:'button',onclick:()=>{try{localStorage.removeItem('jot-ai-key')}catch(e){}b.remove();say('ลบ key ออกจากเครื่องนี้แล้ว')}},'ลบ key');
 const b=say(h('div',{},h('b',{},cur?'เปลี่ยน/ลบ key AI':'ใส่ key เพื่อเปิดใช้ AI'),h('p',{class:'mute',style:'margin:4px 0 8px'},'key เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์เว็บ ต้องใส่ทีละเครื่อง'),inp,m,h('div',{class:'acts'},save,...(cur?[del]:[]))));if(!$('sheet').hidden)inp.focus()}
 async function submit(){
-const text=$('txt').value.trim();if(!text)return;mine(text);$('txt').value='';
+const text=$('txt').value.trim();if(!text&&!ATT)return;mine(text||'📷 รูปแนบ');$('txt').value='';
 const aiKey=()=>{try{return localStorage.getItem('jot-ai-key')||''}catch(e){return ''}};
 if(!aiKey()){$('txt').value=text;$('msgs').lastChild.remove();return aiKeyCard()}
 const sample={json:async m=>{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,messages:m})});if(r.status===401){const e=new Error('key');e.code='badkey';throw e}if(!r.ok){const e=new Error('ai '+r.status);e.code='http'+r.status;throw e}const j=await r.json();const t=(j.content||[]).map(c=>c.text||'').join('').replace(/^\s*```(?:json)?/i,'').replace(/```\s*$/,'').trim();return JSON.parse(t)}};
 const ctx=JSON.stringify({today:today(),groups:S.groups.map(g=>({name:g.name,accounts:Object.keys(GS[g.id].bal),open:GS[g.id].fut.filter(f=>f.total-f.done>0).map(f=>({type:f.type,party:f.party,remaining:f.total-f.done,principal:f.principal}))}))});
-const msgs=pending.length?[...pending,{role:'user',content:text}]:[{role:'user',content:PROMPT+'\nข้อมูลปัจจุบัน: '+ctx+'\nข้อความผู้ใช้: '+text}];
+const uc=t=>ATT?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:ATT}},{type:'text',text:t}]:t;const imgNote=ATT?' (แนบรูปสลิปหรือใบเสร็จมาด้วย ให้อ่านยอดเงิน ชื่อร้านหรือผู้รับ วันที่ จากรูป แล้วจัดเป็นรายการ ถ้าไม่ชัดหรือขาดข้อมูลให้ถาม)':'';
+const msgs=pending.length?[...pending,{role:'user',content:uc(text+imgNote||'อ่านรูปนี้แล้วจดรายการให้')}]:[{role:'user',content:uc(PROMPT+'\nข้อมูลปัจจุบัน: '+ctx+'\nข้อความผู้ใช้: '+(text||'-')+imgNote)}];
+const keepAtt=ATT;ATT='';attShow();
 $('go').disabled=true;$('go').textContent='กำลังคิด…';
 try{const r=await sample.json(msgs,{cache:false});
 if(r&&r.status==='ask'){pending=[...msgs,{role:'assistant',content:JSON.stringify(r)}];$('txt').value='';say(h('div',{class:'warn'},String(r.question||'ขอข้อมูลเพิ่มหน่อยครับ')))}
 else if(r&&Array.isArray(r.entries)){pending=[];preview(r)}
 else throw new Error('bad')}
-catch(err){if(err&&err.code==='badkey'){try{localStorage.removeItem('jot-ai-key')}catch(e){}$('txt').value=text;say(h('div',{class:'warn'},'key ไม่ถูกต้องหรือหมดอายุ กรุณาใส่ใหม่'));aiKeyCard()}else if(err&&err.code==='http429')say(h('div',{class:'warn'},'ใช้ถี่เกินไป รอสักครู่แล้วลองใหม่'));else if(err&&(err.code==='http400'||err.code==='http402'))say(h('div',{class:'warn'},'เครดิตอาจหมด ตรวจที่ console.anthropic.com > Billing'));else say(h('div',{class:'warn'},'ตอนนี้อ่านข้อความไม่ได้ ลองอีกครั้งในอีกสักครู่'))}
+catch(err){if(err&&err.code==='badkey'){try{localStorage.removeItem('jot-ai-key')}catch(e){}$('txt').value=text;ATT=keepAtt;attShow();say(h('div',{class:'warn'},'key ไม่ถูกต้องหรือหมดอายุ กรุณาใส่ใหม่'));aiKeyCard()}else if(err&&err.code==='http429')say(h('div',{class:'warn'},'ใช้ถี่เกินไป รอสักครู่แล้วลองใหม่'));else if(err&&(err.code==='http400'||err.code==='http402'))say(h('div',{class:'warn'},'เครดิตอาจหมด ตรวจที่ console.anthropic.com > Billing'));else say(h('div',{class:'warn'},'ตอนนี้อ่านข้อความไม่ได้ ลองอีกครั้งในอีกสักครู่'))}
 $('go').disabled=false;$('go').textContent='ส่ง'}
-$('go').onclick=submit;$('aiKeyBtn').onclick=()=>{openChat();aiKeyCard()};$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden||!$('calc').hidden)closeCfm();else closeChat()}});
+$('go').onclick=submit;$('attBtn').onclick=()=>$('attF').click();$('attF').onchange=e=>{attLoad(e.target.files[0]);e.target.value=''};$('aiKeyBtn').onclick=()=>{openChat();aiKeyCard()};$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden||!$('calc').hidden)closeCfm();else closeChat()}});
 $('chips').replaceChildren(...CHIPS.map(c=>h('button',{class:'chip',onclick:()=>{$('txt').value=c;$('txt').focus()}},c)));
 
 const MK=[['expense','จ่าย'],['income','รับ'],['lend','ให้ยืม'],['borrow','ไปยืม'],['collect','รับคืน'],['repay','จ่ายคืน'],['transfer','โอนย้ายระหว่างบัญชีตัวเอง'],['receivable','ค้างรับ (ยังไม่ได้รับเงิน)'],['payable','ค้างจ่าย (ยังไม่ได้จ่าย)'],['opening','ตั้งยอดตั้งต้น']];
