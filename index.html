@@ -568,7 +568,7 @@ g('gsu').onclick=()=>run(()=>api.signUp(em(),pw()));
 g('gfg').onclick=()=>run(async()=>{if(!em()){g('gerr').textContent='ใส่อีเมลก่อน แล้วกดลืมรหัสผ่านอีกครั้ง';return}await api.reset(em());g('gtxt').textContent='ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลแล้ว'});
 const blank=()=>{setState(EMPTY0());rebuild();render()};
 const showAuth=()=>{loaded=false;UID=null;g('gwho').textContent='';g('gin').hidden=true;g('gimp').hidden=true;g('gauth').hidden=false;g('gtxt').textContent='เข้าสู่ระบบเพื่อเปิดสมุดของคุณ';g('gate').hidden=false;g('gpw').value=''};
-const enter0=()=>{g('gate').hidden=true;setSync('');rebuild();render()};
+let aiAuto=false;const enter0=()=>{g('gate').hidden=true;setSync('');rebuild();render();if(!aiAuto&&/[?&]ai=1\b/.test(location.search)){aiAuto=true;setTimeout(()=>{try{openChat()}catch(e){}},150)}};
 let PIN=null,pinCb=null,pinMode='',pinBuf='',pinTmp='',pinFail=0,pinLockUntil=0,hiddenAt=0,pinRelock=false;
 const sha=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let x=5381;for(const c of t)x=(x*33^c.charCodeAt(0))>>>0;return 'f'+x}};
 const loadPin=async()=>{try{const d=await colRef().doc('pin').get();PIN=d.exists&&d.data()&&d.data().h?d.data():null}catch(e){PIN=null}};
