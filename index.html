@@ -601,7 +601,7 @@ api.onAuth(u=>{
 if(!u){blank();showAuth();return}
 if(UID===u.uid&&loaded)return;
 UID=u.uid;loaded=false;const nm=u.displayName||u.email||'';
-g('gauth').hidden=true;g('gerr').textContent='';g('gwho').textContent=nm;g('gtxt').textContent='เข้าสู่ระบบแล้ว';g('gin').hidden=false;g('gin').disabled=false;g('who').textContent=nm?nm+' · ':'';g('gate').hidden=false});
+g('gauth').hidden=true;g('gerr').textContent='';g('gwho').textContent=nm;g('gtxt').textContent='เข้าสู่ระบบแล้ว';g('gin').hidden=false;g('gin').disabled=false;g('who').textContent=nm?nm+' · ':'';g('gate').hidden=false;setTimeout(()=>{if(!g('gin').hidden&&!g('gin').disabled)g('gin').click()},0)});
 g('gin').onclick=async()=>{g('gerr').textContent='';g('gin').disabled=true;g('gtxt').textContent='กำลังเปิดสมุด…';
 try{const t=await fetchTxt();
 if(t){lastTxt=t;setState(JSON.parse(t));loaded=true;enter();return}
