@@ -314,7 +314,7 @@ const mine=t=>{$('msgs').append(h('div',{class:'b me'},t));scrollEnd()};
 const openChat=()=>{$('msheet').hidden=true;$('scrim').hidden=false;$('sheet').hidden=false;if(!$('msgs').children.length)say('พิมพ์รายการได้เลย เหมือนคุยกัน เช่น จ่ายชวนชม 2000 สด 600 โอน kbank 1400');$('txt').focus()};
 const closeChat=()=>{$('scrim').hidden=true;$('sheet').hidden=true;$('msheet').hidden=true;$('gmgr').hidden=true;$('amgr').hidden=true};
 function preview(r){
-const es=r.entries.map(e=>({...e,amount:Number(e.amount),d:/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')?e.date:'',g:resolveG(e.group)}));
+const es=r.entries.flatMap(e=>Array.isArray(e.lines)&&e.lines.length>1?e.lines.map(l=>({...e,lines:[l],amount:Number(l.amount)})):[e]).map(e=>({...e,amount:Number(e.amount),d:/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')?e.date:'',g:resolveG(e.group)}));
 if(!es.length||!es.every(valid)){pending=[];return say(h('div',{class:'warn'},'ผมจัดรายการนี้ยังไม่ได้ ลองพิมพ์ใหม่ให้ครบ เช่น ยอด และเงินสดหรือโอนบัญชีไหน'))}
 const showCard=()=>{const bubble=say(h('div',{},h('b',{},'ผมเข้าใจว่า (ตรวจก่อนบันทึก)'),...es.map(e=>h('p',{class:'row'},describe(e)+' · บัญชี '+gname(e.g))),h('div',{class:'acts'},h('button',{class:'pri',onclick:()=>{add(es);save();render();bubble.querySelector('.acts').remove();say('บันทึกแล้ว ✓')}},'บันทึก'),h('button',{class:'sec',onclick:()=>{bubble.querySelector('.acts').remove();say('ยกเลิกแล้ว')}},'ยกเลิก'))))};
 const miss=es.filter(e=>!e.g);
