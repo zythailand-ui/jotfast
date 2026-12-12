@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="th">
-<head>
+<html lang="th" data-theme="light">
+<head><meta name="color-scheme" content="light">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>จดอย่างเร็ว</title>
@@ -85,7 +85,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card)
 #cfmT{font-weight:700;font-size:17px}
 #cfm .acts button,#okp .acts button{flex:1}
 button.lkR,button.lkG{padding-inline:12px}button.lkR{background:#f6c9c4}button.lkG{background:#bfe6c9}
-@media (prefers-color-scheme:dark){button.lkR{background:#7a2e28}button.lkG{background:#1f6b3a}}
+
 #okT{font-weight:700;font-size:18px;color:var(--acc)}
 #cfmYes{background:var(--neg);color:var(--bg);font-weight:600}
 #dash{display:flex;flex-direction:column;gap:10px}
@@ -143,7 +143,7 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 :root[data-theme="dark"] #msheet[data-tone="in"]{--bg:#14261c;--card:#1b3025;--soft:#1f3f2d;--acc:#5fd08f;--line:#2c4a38}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #msheet[data-tone="out"]{--bg:#2b1917;--card:#35201e;--soft:#4d2724;--acc:#ff8a7a;--line:#4d2f2c}:root:not([data-theme="light"]) #msheet[data-tone="in"]{--bg:#14261c;--card:#1b3025;--soft:#1f3f2d;--acc:#5fd08f;--line:#2c4a38}}
 
-@media (prefers-color-scheme:dark){.calcb{background:#6b2823;color:#ff9e94}}
+
 #calc{width:min(92vw,340px)!important;padding:14px!important}
 #cEx{min-height:30px;font-size:22px;text-align:right;word-break:break-all;color:var(--mute)}
 #cRes{font-size:34px;font-weight:700;text-align:right;min-height:44px;word-break:break-all}
@@ -170,14 +170,14 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 .lk{background:none;border:0;color:var(--acc);padding:6px 4px;font-size:14px;text-decoration:underline;cursor:pointer}
 #sync{font-size:13px}
 #ro{background:var(--warn);color:var(--warnink);padding:10px 12px;border-radius:12px;font-size:14px}
-.gr{display:flex;gap:6px}.gr input{flex:1;min-width:0}
+.gr{display:flex;gap:6px;flex-wrap:wrap}.gr>.bal{order:-1;flex:0 0 100%;text-align:right;font-size:15px;font-weight:600;color:var(--ink);min-height:1em}.gr>.bal.neg{color:var(--neg)}.gr input{flex:1;min-width:0}
 </style>
-<script>try{var t=localStorage.getItem('jot-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.setAttribute('data-theme','light')</script>
 </head>
 <body>
 <div id="gate" role="dialog" aria-label="เข้าสู่ระบบ"><div class="gc"><div class="logo" aria-hidden="true">📒</div><h1>จดอย่างเร็ว</h1><p class="mute" id="gtxt">กำลังตรวจสอบบัญชี…</p><div class="who" id="gwho"></div><p class="bad" id="gerr"></p><div id="gauth" class="col" hidden><button class="pri" id="gG" type="button">เข้าด้วย Google</button><p class="mute" style="font-size:13px">หรือใช้อีเมล</p><input id="gem" type="email" inputmode="email" autocomplete="username" placeholder="อีเมล" aria-label="อีเมล"><input id="gpw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" aria-label="รหัสผ่าน"><div class="acts" style="justify-content:center"><button class="pri" id="gsi" type="button">เข้าสู่ระบบ</button><button class="sec" id="gsu" type="button">สมัครใหม่</button></div><button class="lk" id="gfg" type="button">ลืมรหัสผ่าน</button></div><button class="pri" id="gin" type="button" hidden>เข้าสมุดของฉัน</button><div id="gimp" class="col" hidden><p class="mute">พบข้อมูลเดิมที่จดไว้ในเครื่องนี้ ต้องการนำเข้ามาไว้ในสมุดของคุณไหม?</p><button class="pri" id="gimpY" type="button">นำเข้าข้อมูลเดิม</button><button class="sec" id="gimpN" type="button">เริ่มสมุดใหม่ที่ว่างเปล่า</button></div><p class="mute" style="font-size:13px">สมุดนี้เป็นของคุณคนเดียว ผูกกับบัญชีที่คุณเข้าสู่ระบบ คนอื่นในบ้านเข้ามาจะเห็นสมุดของเขาเอง ไม่เห็นของคุณ</p></div></div>
 <main>
-<header class="hdr"><div><h1>จดอย่างเร็ว</h1><p class="mute">พิมพ์เหมือนคุยกัน แล้วให้ AI จัดรายการให้</p><p class="mute"><span id="who"></span><button class="lk" id="out" type="button">ออกจากระบบ</button> <button class="lk" id="lockNow" type="button" hidden>🔒 ล็อคหน้าจอ</button> <button class="lk" id="pinBtn" type="button">⚙ ตั้งรหัส PIN</button> <button class="lk" id="aiKeyBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D92D20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 21 2M17 6l3 3M14 9l2.5 2.5"/></svg> key AI</button> <span id="sync" class="mute" role="status"></span></p></div><div class="sw" id="theme" role="group" aria-label="โหมดสี"><button type="button" data-t="dark" aria-label="โหมดมืด">🌙</button><button type="button" data-t="light" aria-label="โหมดสว่าง">☀️</button></div></header>
+<header class="hdr"><div><h1>จดอย่างเร็ว</h1><p class="mute">พิมพ์เหมือนคุยกัน แล้วให้ AI จัดรายการให้</p><p class="mute"><span id="who"></span><button class="lk" id="out" type="button">ออกจากระบบ</button> <button class="lk" id="lockNow" type="button" hidden>🔒 ล็อคหน้าจอ</button> <button class="lk" id="pinBtn" type="button">⚙ ตั้งรหัส PIN</button> <button class="lk" id="aiKeyBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D92D20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 21 2M17 6l3 3M14 9l2.5 2.5"/></svg> key AI</button> <span id="sync" class="mute" role="status"></span></p></div></header>
 <div id="ro" role="alert" hidden>บัญชีนี้ดูได้อย่างเดียว บันทึกไม่ได้ ให้เจ้าของลิงก์ปรับสิทธิ์เป็น “ผู้ร่วมใช้งาน (Contributor)”</div>
 <div class="gbar" id="gbar"></div>
 <nav class="tabs" role="tablist" id="nav"><button class="tab" role="tab" data-p="accounts">บัญชี</button><button class="tab" role="tab" data-p="list">รายการ</button><button class="tab" role="tab" data-p="dashboard">Dashboard</button></nav>
@@ -316,8 +316,10 @@ const closeChat=()=>{$('scrim').hidden=true;$('sheet').hidden=true;$('msheet').h
 function preview(r){
 const es=r.entries.flatMap(e=>Array.isArray(e.lines)&&e.lines.length>1?e.lines.map(l=>({...e,lines:[l],amount:Number(l.amount)})):[e]).map(e=>({...e,amount:Number(e.amount),d:/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')?e.date:'',g:resolveG(e.group)}));
 if(!es.length||!es.every(valid)){pending=[];return say(h('div',{class:'warn'},'ผมจัดรายการนี้ยังไม่ได้ ลองพิมพ์ใหม่ให้ครบ เช่น ยอด และเงินสดหรือโอนบัญชีไหน'))}
-const showCard=()=>{const bubble=say(h('div',{},h('b',{},'ผมเข้าใจว่า (ตรวจก่อนบันทึก)'),...es.map(e=>h('p',{class:'row'},describe(e)+' · บัญชี '+gname(e.g))),h('div',{class:'acts'},h('button',{class:'pri',onclick:()=>{add(es);save();render();bubble.querySelector('.acts').remove();say('บันทึกแล้ว ✓')}},'บันทึก'),h('button',{class:'sec',onclick:()=>{bubble.querySelector('.acts').remove();say('ยกเลิกแล้ว')}},'ยกเลิก'))))};
-const miss=es.filter(e=>!e.g);
+const chk=()=>{const bad=[];es.forEach(e=>{const ok=(gid)=>[...new Set(['เงินสด',...Object.keys((GS[gid]||EMPTY()).bal)])];const fix=(c,gid)=>{const al=ok(gid);if(al.includes(c))return c;const m=al.filter(a=>kin(a,c));return m.length===1?m[0]:null};(e.lines||[]).forEach(l=>{const f=fix(l.channel,e.g);if(f)l.channel=f;else bad.push([l.channel,e.g])});if(e.kind==='transfer'&&e.to){const tg=(e.tg&&GS[e.tg])?e.tg:e.g;const f=fix(e.to,tg);if(f)e.to=f;else bad.push([e.to,tg])}});
+if(!bad.length)return true;pending=[];const names=[...new Set(bad.map(b=>'“'+b[0]+'” (บัญชี '+gname(b[1])+')'))].join(', ');say(h('div',{class:'warn'},'ไม่มีช่องทาง '+names+' ในแอพ แอพไม่เพิ่มบัญชีให้เอง กรุณาเพิ่มที่หน้า “บัญชี” > ⚙️ จัดการบัญชี ก่อน แล้วจดใหม่'));return false};
+const showCard0=()=>{const bubble=say(h('div',{},h('b',{},'ผมเข้าใจว่า (ตรวจก่อนบันทึก)'),...es.map(e=>h('p',{class:'row'},describe(e)+' · บัญชี '+gname(e.g))),h('div',{class:'acts'},h('button',{class:'pri',onclick:()=>{add(es);save();render();bubble.querySelector('.acts').remove();say('บันทึกแล้ว ✓')}},'บันทึก'),h('button',{class:'sec',onclick:()=>{bubble.querySelector('.acts').remove();say('ยกเลิกแล้ว')}},'ยกเลิก'))))};
+const showCard=()=>{if(chk())showCard0()};const miss=es.filter(e=>!e.g);
 if(miss.length){const q=say(h('div',{},h('b',{},'ลงในบัญชีไหน?'),h('div',{class:'acts'},...S.groups.map(g=>h('button',{class:'chip',type:'button',onclick:()=>{q.querySelector('.acts').remove();mine(g.name);miss.forEach(e=>{e.g=g.id});showCard()}},g.name)))));return}
 showCard()}
 let ATT=[];
@@ -372,8 +374,8 @@ const gF=h('label',{class:'f'},gLab,h('div',{class:'sel'},gsel)),dateF=h('label'
 const rowsVals=()=>[...rows.children].map(r=>({channel:rd(r.firstChild),amount:num((r.querySelector('.amt')||{}).value)}));
 const noLk=()=>k==='receivable'||k==='payable';
 const total=()=>noLk()?num(amtNL.value):rowsVals().reduce((a,l)=>a+l.amount,0);
-const upd=()=>{const t=total();totalNote.textContent=t>0?'รวมทั้งหมด '+fmt(t)+' บาท (ระบบรวมให้อัตโนมัติ)':'ยอดรวมจะคำนวณให้อัตโนมัติจากจำนวนที่กรอก'};
-const mkRow=(c,a,rm)=>{const r=h('div',{class:'gr'});const ai=h('input',{class:'amt',inputmode:'decimal',placeholder:'จำนวนเงิน','aria-label':'จำนวนเงิน',value:a||'',style:'font-size:18px'});ai.oninput=upd;r.append(mkSel(c,upd),calcBtn(ai));if(rm)r.append(h('button',{class:'sec',type:'button','aria-label':'ลบแถว',onclick:()=>{r.remove();upd()}},'✕'));return r};
+const upd=()=>{const bl=(GS[gsel.value]||EMPTY()).bal;[...rows.children].forEach(r=>{const n=r.querySelector('.bal');if(!n)return;const c=rd(r.firstChild),b=bl[c]||0;n.textContent=c?'ยอดปัจจุบัน '+fmt(b):'';n.classList.toggle('neg',b<0)});const t=total();totalNote.textContent=t>0?'รวมทั้งหมด '+fmt(t)+' บาท (ระบบรวมให้อัตโนมัติ)':'ยอดรวมจะคำนวณให้อัตโนมัติจากจำนวนที่กรอก'};
+const mkRow=(c,a,rm)=>{const r=h('div',{class:'gr'});const ai=h('input',{class:'amt',inputmode:'decimal',placeholder:'จำนวนเงิน','aria-label':'จำนวนเงิน',value:a||'',style:'font-size:18px'});ai.oninput=upd;r.append(mkSel(c,upd),calcBtn(ai));if(rm)r.append(h('button',{class:'sec',type:'button','aria-label':'ลบแถว',onclick:()=>{r.remove();upd()}},'✕'));r.append(h('span',{class:'bal'}));return r};
 const rebuildRows=()=>{if(!toTouched)toG.value=gsel.value;const prev=rowsVals();rows.replaceChildren(...(prev.length?prev:[{channel:'เงินสด',amount:0}]).map((p,i)=>mkRow(p.channel,p.amount||'',i>0)));const tv=rd(toBox);toBox.replaceChildren(mkSel(chans(toG.value).includes(tv)?tv:'',()=>{},toG.value));upd()};
 const partyLab=h('span',{}),chanLab=h('span',{class:'mute'});
 let showP=false,showI=false;
