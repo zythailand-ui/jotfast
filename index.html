@@ -24,7 +24,7 @@ const ref=(uid,id)=>F.doc(db,'users',uid,'ledger',id);
 window.fbUser=null;
 window.__fbr({
 onAuth:cb=>A.onAuthStateChanged(auth,u=>{window.fbUser=u;cb(u)}),
-google:async()=>{const p=new A.GoogleAuthProvider();try{await A.signInWithPopup(auth,p)}catch(e){if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){await A.signInWithRedirect(auth,p)}else throw e}},
+google:async()=>{await A.signInWithPopup(auth,new A.GoogleAuthProvider())},
 signIn:(e,p)=>A.signInWithEmailAndPassword(auth,e,p),
 signUp:(e,p)=>A.createUserWithEmailAndPassword(auth,e,p),
 reset:e=>A.sendPasswordResetEmail(auth,e),
@@ -578,7 +578,7 @@ const stop=m=>{g('gate').classList.remove('quiet');g('gtxt').textContent=m;g('gi
 const EMPTY0=()=>({bal:{'เงินสด':0},inc:0,exp:0,fut:[],log:[]});
 let api;try{api=await window.__fb}catch(e){stop(e&&e.message==='nocfg'?'ยังไม่ได้ใส่ค่า Firebase config ในไฟล์ (ดูบรรทัดบนสุดของ <script>)':'โหลด Firebase ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วเปิดใหม่อีกครั้ง');return}
 window.__api=api;DB=true;setTimeout(()=>g('gate').classList.remove('quiet'),3500);
-const errTh=e=>{const c=(e&&e.code)||'';return({'auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/missing-password':'ใส่รหัสผ่านด้วย','auth/weak-password':'รหัสผ่านสั้นไป ใช้อย่างน้อย 6 ตัว','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว ลองกด เข้าสู่ระบบ','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ไม่พบอีเมลนี้','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่แล้วลองใหม่','auth/network-request-failed':'อินเทอร์เน็ตมีปัญหา','auth/popup-closed-by-user':'','auth/unauthorized-domain':'โดเมนนี้ยังไม่ได้อนุญาตใน Firebase Auth (Authorized domains)'})[c]??'เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้ง'};
+const errTh=e=>{const c=(e&&e.code)||'';return({'auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/missing-password':'ใส่รหัสผ่านด้วย','auth/weak-password':'รหัสผ่านสั้นไป ใช้อย่างน้อย 6 ตัว','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว ลองกด เข้าสู่ระบบ','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ไม่พบอีเมลนี้','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่แล้วลองใหม่','auth/network-request-failed':'อินเทอร์เน็ตมีปัญหา','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/popup-blocked':'เบราว์เซอร์บล็อกหน้าต่างล็อกอิน Google ให้เปิดลิงก์ของแอพในแอพ Safari โดยตรง (ไม่ใช่จากไอคอนหน้าจอหลักหรือแอพอื่น) แล้วกดใหม่','auth/operation-not-supported-in-this-environment':'ล็อกอิน Google ในหน้าต่างนี้ไม่ได้ ให้เปิดลิงก์ของแอพในแอพ Safari โดยตรง แล้วกดใหม่','auth/unauthorized-domain':'โดเมนนี้ยังไม่ได้อนุญาตใน Firebase Auth (Authorized domains)'})[c]??'เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้ง'};
 const run=async f=>{g('gerr').textContent='';try{await f()}catch(e){g('gerr').textContent=errTh(e)}};
 const em=()=>g('gem').value.trim(),pw=()=>g('gpw').value;
 g('gG').onclick=()=>run(()=>api.google());
