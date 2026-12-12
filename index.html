@@ -276,7 +276,7 @@ go.onclick=()=>{const v=vals().filter(l=>l.amount>0),t=v.reduce((a,l)=>a+l.amoun
 const full=h('button',{class:'chip',type:'button',onclick:()=>{rows.replaceChildren(mk(cv(rows.children[0]).value,rem));chk()}},'เต็มจำนวน '+fmt(rem));
 const half=h('button',{class:'chip',type:'button',onclick:()=>{rows.replaceChildren(mk(cv(rows.children[0]).value,Math.round(rem/2*100)/100));chk()}},'ครึ่งหนึ่ง');
 const split=h('button',{class:'chip',type:'button',onclick:()=>{rows.append(mk('',''));chk()}},'+ แยกช่องทาง');
-const d=h('div',{class:'det'},h('p',{class:'mute'},(rc?'ยอดที่ได้รับจริงครั้งนี้ (ช่องทางที่เงินเข้า)':'ยอดที่จ่ายจริงครั้งนี้ (ช่องทางที่เงินออก)')+' · ค้าง '+fmt(rem)+' จาก '+fmt(f.total)),h('div',{class:'acts'},full,half,split),rows,st,h('div',{class:'acts'},go,h('button',{class:'sec',type:'button',onclick:()=>{openSel='';render()}},'ปิด')));
+const d=h('div',{class:'det'},h('p',{class:'mute'},(rc?'ยอดที่ได้รับจริงครั้งนี้ (ช่องทางที่เงินเข้า)':'ยอดที่จ่ายจริงครั้งนี้ (ช่องทางที่เงินออก)')+' · ค้าง '+fmt(rem)+' จาก '+fmt(f.total)),h('div',{class:'acts'},full,half,split),rows,st,h('div',{class:'acts'},go,h('button',{class:'sec',type:'button',onclick:()=>{openSel='';render()}},'ปิด'),f.evi>=0?h('button',{class:'sec del',type:'button',onclick:()=>askDel(f.evi)},'ยกเลิกยอดค้าง'):''));
 chk();return d}
 function render(){
 renderGbar();renderDash();
@@ -296,7 +296,7 @@ function apply(e){
 const amt=Number(e.amount);const bal=(n,d)=>{S.bal[n]=r2((S.bal[n]||0)+d)};
 const lines=(sign)=>(e.lines||[]).forEach(l=>bal(l.channel,sign*Number(l.amount)));
 const find=(type)=>e.fi!=null?(f=>f&&f.type===type&&f.total-f.done>0?f:undefined)(S.fut[e.fi]):S.fut.find(f=>f.type===type&&f.total-f.done>0&&(norm(f.party).includes(norm(e.party))||norm(e.party).includes(norm(f.party))));
-const addFut=(type,principal)=>{let f=principal&&find(type);if(f&&f.principal)f.total+=amt;else{f={type,party:e.party||'',item:e.item||(principal?'เงินยืม':''),total:amt,done:0,principal,due:e.due||''};S.fut.push(f)}return f};
+const addFut=(type,principal)=>{let f=principal&&find(type);if(f&&f.principal)f.total+=amt;else{f={type,party:e.party||'',item:e.item||(principal?'เงินยืม':''),total:amt,done:0,principal,due:e.due||'',evi:CURI};S.fut.push(f)}return f};
 const k=e.kind;
 if(k==='income'){lines(1);S.inc+=amt}
 else if(k==='expense'){lines(-1);S.exp+=amt}
@@ -422,11 +422,12 @@ add([e]);save();render();buildManual('');toTop();showSaved(describe(e))};
 gsel.onchange=rebuildRows;amtNL.oninput=upd;
 $('manual').replaceChildren(note?h('div',{class:'ok'},note):'',gF,chips,hint,chanF,amtF,toF,partyF,optRow,itemF,dateF,totalNote,msg,h('button',{class:'pri',type:'button',onclick:saveManual},'บันทึก'));
 rebuildRows();draw()}
-function rebuild(){GS={};S.groups.forEach(g=>{GS[g.id]=JSON.parse(JSON.stringify((S.bases&&S.bases[g.id])||EMPTY()))});S.ev.forEach(ev=>{if(!GS[ev.g])ev.g=S.groups[0].id;withG(ev.g,()=>{const i0=S.inc,x0=S.exp;apply(ev);ev.ci=S.inc-i0;ev.ce=S.exp-x0})});S.groups.forEach(g=>(S.accts[g.id]||[]).forEach(n=>{if(!(n in GS[g.id].bal))GS[g.id].bal[n]=0}))}
-function add(es,g){es.forEach(e=>{e.g=e.g||g||S.groups[0].id;withG(e.g,()=>{const i0=S.inc,x0=S.exp;apply(e);e.ci=S.inc-i0;e.ce=S.exp-x0});e.d=e.d||today();S.ev.push(e)})}
+let CURI=-1;
+function rebuild(){GS={};S.groups.forEach(g=>{GS[g.id]=JSON.parse(JSON.stringify((S.bases&&S.bases[g.id])||EMPTY()))});S.ev.forEach((ev,ix)=>{CURI=ix;if(!GS[ev.g])ev.g=S.groups[0].id;withG(ev.g,()=>{const i0=S.inc,x0=S.exp;apply(ev);ev.ci=S.inc-i0;ev.ce=S.exp-x0})});S.groups.forEach(g=>(S.accts[g.id]||[]).forEach(n=>{if(!(n in GS[g.id].bal))GS[g.id].bal[n]=0}))}
+function add(es,g){es.forEach(e=>{CURI=S.ev.length;e.g=e.g||g||S.groups[0].id;withG(e.g,()=>{const i0=S.inc,x0=S.exp;apply(e);e.ci=S.inc-i0;e.ce=S.exp-x0});e.d=e.d||today();S.ev.push(e)})}
 const kin=(a,b)=>norm(a).includes(norm(b))||norm(b).includes(norm(a));
 function related(i){const e=S.ev[i];if(!e||!['lend','borrow','receivable','payable'].includes(e.kind))return [];const st=(e.kind==='lend'||e.kind==='receivable')?'collect':'repay';return S.ev.map((x,j)=>j).filter(j=>j>i&&S.ev[j].g===e.g&&((S.ev[j].kind===st&&kin(S.ev[j].party,e.party))||(S.ev[j].kind==='transfer'&&String(S.ev[j].item||'').includes('วิธี A ('+e.party+')'))))}
-function delEv(i){const r=new Set([i,...related(i)]);S.ev=S.ev.filter((_,j)=>!r.has(j));delArm='';rebuild();save();render()}
+function delEv(i){openSel='';const r=new Set([i,...related(i)]);S.ev=S.ev.filter((_,j)=>!r.has(j));delArm='';rebuild();save();render()}
 let delArm='';
 function closeCfm(){$('scrim2').hidden=true;$('cfm').hidden=true;$('okp').hidden=true;$('calc').hidden=true}
 function showSaved(t){$('okS').textContent=t;$('scrim2').hidden=false;$('okp').hidden=false;$('okDone').focus()}
