@@ -250,7 +250,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 async function fetchTxt(){const col=colRef();const s0=await col.doc('ledger0').get();if(!s0.exists)return null;const d0=s0.data();const parts=[d0.t];for(let i=1;i<d0.n;i++){const si=await col.doc('ledger'+i).get();if(!si.exists)throw new Error('incomplete');parts.push(si.data().t)}nchunks=d0.n;return parts.join('')}
 async function refresh(){try{const t=await fetchTxt();if(t&&t!==lastTxt&&!dirty&&!saving){lastTxt=t;setState(JSON.parse(t));rebuild();render()}}catch(e){}}
 const $=id=>document.getElementById(id);
-const fmt=n=>Number(n).toLocaleString('en-US');
+const r2=n=>Math.round(Number(n)*100)/100+0;
+const fmt=n=>{n=r2(n);if(!n)n=0;return n.toLocaleString('en-US')};
 const h=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p){if(k==='class')e.className=p[k];else if(k.startsWith('on'))e[k]=p[k];else e.setAttribute(k,p[k])}c.flat().forEach(x=>e.append(x));return e};
 const norm=s=>String(s||'').toLowerCase().replace(/\s/g,'');
 const num=v=>Number(String(v).replace(/,/g,''))||0;
@@ -279,8 +280,8 @@ chk();return d}
 function render(){
 renderGbar();renderDash();
 $('gbadge').textContent=gf==='all'?'ทุกบัญชีรวมกัน':gname(gf);
-{const gs=vis();const asset=gs.reduce((a,g)=>a+Object.values(GS[g.id].bal).reduce((x,y)=>x+y,0),0);let rc=0,py=0;gs.forEach(g=>GS[g.id].fut.forEach(f=>{const r=f.total-f.done;if(r>0){if(f.type==='receive')rc+=r;else py+=r}}));const exp=asset+rc-py;
-$('tot').replaceChildren(h('div',{class:'tot'},h('div',{class:'row'},h('span',{},'สินทรัพย์รวม'),h('b',{class:asset<0?'neg':''},fmt(asset))),h('div',{class:'row'},h('span',{},'สินทรัพย์รวมคาดว่า'),h('b',{class:exp<0?'neg':''},fmt(exp))),h('div',{class:'row sm'},h('span',{},'ค้างรับ'),h('b',{},'+'+fmt(rc))),h('div',{class:'row sm'},h('span',{},'ค้างจ่าย'),h('b',{},'−'+fmt(py)))))}
+{const gs=vis();const asset=r2(gs.reduce((a,g)=>a+Object.values(GS[g.id].bal).reduce((x,y)=>x+y,0),0));let rc=0,py=0;gs.forEach(g=>GS[g.id].fut.forEach(f=>{const r=f.total-f.done;if(r>0){if(f.type==='receive')rc+=r;else py+=r}}));rc=r2(rc);py=r2(py);const exp=r2(asset+rc-py);
+$('tot').replaceChildren(h('div',{class:'tot'},h('div',{class:'row'},h('span',{},'สินทรัพย์รวม'),h('b',{class:asset<0?'neg':''},fmt(asset))),h('div',{class:'row'},h('span',{},'สินทรัพย์รวมคาดว่า'),h('b',{class:exp<0?'neg':''},fmt(exp))),h('div',{class:'row sm'},h('span',{},'ค้างรับ'),h('b',{},rc>0?'+'+fmt(rc):'0')),h('div',{class:'row sm'},h('span',{},'ค้างจ่าย'),h('b',{},py>0?'−'+fmt(py):'0'))))}
 $('accts').replaceChildren(...vis().flatMap(g=>{const b=GS[g.id].bal;const rs=Object.keys(b).map(k=>h('div',{class:'row'},h('span',{},k),h('b',{class:b[k]<0?'neg':''},fmt(b[k]))));return gf==='all'?[h('div',{class:'item gbox'},h('p',{style:'margin:0 0 6px;font-weight:800;font-size:26px;line-height:1.2;color:var(--ink)'},g.name),...rs)]:rs}));
 const open=vis().flatMap(g=>GS[g.id].fut.map((f,i)=>({f,gid:g.id,i}))).filter(x=>x.f.total-x.f.done>0);
 const grp=(type,title)=>{const l=open.filter(x=>x.f.type===type);const t=l.reduce((a,x)=>a+x.f.total-x.f.done,0);
@@ -291,7 +292,7 @@ const lineTxt=e=>(e.lines||[]).map(l=>l.channel+' '+fmt(l.amount)).join(' + ');
 const describe=e=>LABEL[e.kind]+' '+[e.party,e.item].filter(Boolean).join(' · ')+' '+fmt(e.amount)+(e.kind==='transfer'?' จาก '+lineTxt(e)+(e.tg&&e.tg!==e.g?' ('+gname(e.g)+')':'')+' ไป '+e.to+(e.tg&&e.tg!==e.g?' ('+gname(e.tg)+')':''):(e.lines&&e.lines.length?' ('+lineTxt(e)+')':''));
 const valid=e=>KINDS.includes(e.kind)&&Number(e.amount)>0&&(['receivable','payable'].includes(e.kind)||(Array.isArray(e.lines)&&e.lines.length&&e.lines.every(l=>l.channel&&Number(l.amount)>0)&&Math.abs(e.lines.reduce((a,l)=>a+Number(l.amount),0)-Number(e.amount))<0.01))&&(e.kind!=='transfer'||!!e.to);
 function apply(e){
-const amt=Number(e.amount);const bal=(n,d)=>{S.bal[n]=(S.bal[n]||0)+d};
+const amt=Number(e.amount);const bal=(n,d)=>{S.bal[n]=r2((S.bal[n]||0)+d)};
 const lines=(sign)=>(e.lines||[]).forEach(l=>bal(l.channel,sign*Number(l.amount)));
 const find=(type)=>e.fi!=null?(f=>f&&f.type===type&&f.total-f.done>0?f:undefined)(S.fut[e.fi]):S.fut.find(f=>f.type===type&&f.total-f.done>0&&(norm(f.party).includes(norm(e.party))||norm(e.party).includes(norm(f.party))));
 const addFut=(type,principal)=>{let f=principal&&find(type);if(f&&f.principal)f.total+=amt;else{f={type,party:e.party||'',item:e.item||(principal?'เงินยืม':''),total:amt,done:0,principal,due:e.due||''};S.fut.push(f)}return f};
@@ -299,7 +300,7 @@ const k=e.kind;
 if(k==='income'){lines(1);S.inc+=amt}
 else if(k==='expense'){lines(-1);S.exp+=amt}
 else if(k==='opening'){lines(1)}
-else if(k==='transfer'){lines(-1);const xg=e.tg&&e.tg!==e.g&&GS[e.tg];if(xg){xg.bal[e.to]=(xg.bal[e.to]||0)+amt}else{bal(e.to,amt);e.lines.forEach(l=>{let m=Number(l.amount);S.fut.forEach(f=>{if(f.type==='receive'&&f.principal&&f.rcv&&m>0){const t=Math.min(m,f.rcv[l.channel]||0);if(t>0){f.rcv[l.channel]-=t;f.rcv[e.to]=(f.rcv[e.to]||0)+t;m-=t}}})})}}
+else if(k==='transfer'){lines(-1);const xg=e.tg&&e.tg!==e.g&&GS[e.tg];if(xg){xg.bal[e.to]=r2((xg.bal[e.to]||0)+amt)}else{bal(e.to,amt);e.lines.forEach(l=>{let m=Number(l.amount);S.fut.forEach(f=>{if(f.type==='receive'&&f.principal&&f.rcv&&m>0){const t=Math.min(m,f.rcv[l.channel]||0);if(t>0){f.rcv[l.channel]-=t;f.rcv[e.to]=(f.rcv[e.to]||0)+t;m-=t}}})})}}
 else if(k==='lend'){lines(-1);const f=addFut('receive',true);f.src=f.src||[];e.lines.forEach(l=>{const s=f.src.find(x=>x.channel===l.channel);if(s)s.amount+=Number(l.amount);else f.src.push({channel:l.channel,amount:Number(l.amount)})})}
 else if(k==='borrow'){lines(1);addFut('pay',true)}
 else if(k==='receivable'){addFut('receive',false)}
