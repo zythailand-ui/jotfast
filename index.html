@@ -171,12 +171,12 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 .lk{background:none;border:0;color:var(--acc);padding:6px 4px;font-size:14px;text-decoration:underline;cursor:pointer}
 #sync{font-size:13px}
 #ro{background:var(--warn);color:var(--warnink);padding:10px 12px;border-radius:12px;font-size:14px}
-.gr{display:flex;gap:6px;flex-wrap:wrap}.gr>.bal{order:-1;flex:0 0 100%;text-align:right;font-size:15px;font-weight:600;color:var(--ink);min-height:1em}.gr>.bal.neg{color:var(--neg)}.gr input{flex:1;min-width:0}
+.gr{display:flex;gap:6px;flex-wrap:wrap}.gr>.bal{order:-1;flex:0 0 100%;text-align:right;font-size:15px;font-weight:600;color:var(--ink);min-height:1em}.gr>.bal.neg{color:var(--neg)}#gate.quiet .gc{visibility:hidden}.gr input{flex:1;min-width:0}
 </style>
 <script>document.documentElement.setAttribute('data-theme','light')</script>
 </head>
 <body>
-<div id="gate" role="dialog" aria-label="เข้าสู่ระบบ"><div class="gc"><div class="logo" aria-hidden="true">📒</div><h1>จดอย่างเร็ว</h1><p class="mute" id="gtxt">กำลังตรวจสอบบัญชี…</p><div class="who" id="gwho"></div><p class="bad" id="gerr"></p><div id="gauth" class="col" hidden><button class="pri" id="gG" type="button">เข้าด้วย Google</button><p class="mute" style="font-size:13px">หรือใช้อีเมล</p><input id="gem" type="email" inputmode="email" autocomplete="username" placeholder="อีเมล" aria-label="อีเมล"><input id="gpw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" aria-label="รหัสผ่าน"><div class="acts" style="justify-content:center"><button class="pri" id="gsi" type="button">เข้าสู่ระบบ</button><button class="sec" id="gsu" type="button">สมัครใหม่</button></div><button class="lk" id="gfg" type="button">ลืมรหัสผ่าน</button></div><button class="pri" id="gin" type="button" hidden>เข้าสมุดของฉัน</button><div id="gimp" class="col" hidden><p class="mute">พบข้อมูลเดิมที่จดไว้ในเครื่องนี้ ต้องการนำเข้ามาไว้ในสมุดของคุณไหม?</p><button class="pri" id="gimpY" type="button">นำเข้าข้อมูลเดิม</button><button class="sec" id="gimpN" type="button">เริ่มสมุดใหม่ที่ว่างเปล่า</button></div><p class="mute" style="font-size:13px">สมุดนี้เป็นของคุณคนเดียว ผูกกับบัญชีที่คุณเข้าสู่ระบบ คนอื่นในบ้านเข้ามาจะเห็นสมุดของเขาเอง ไม่เห็นของคุณ</p></div></div>
+<div id="gate" class="quiet" role="dialog" aria-label="เข้าสู่ระบบ"><div class="gc"><div class="logo" aria-hidden="true">📒</div><h1>จดอย่างเร็ว</h1><p class="mute" id="gtxt">กำลังตรวจสอบบัญชี…</p><div class="who" id="gwho"></div><p class="bad" id="gerr"></p><div id="gauth" class="col" hidden><button class="pri" id="gG" type="button">เข้าด้วย Google</button><p class="mute" style="font-size:13px">หรือใช้อีเมล</p><input id="gem" type="email" inputmode="email" autocomplete="username" placeholder="อีเมล" aria-label="อีเมล"><input id="gpw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" aria-label="รหัสผ่าน"><div class="acts" style="justify-content:center"><button class="pri" id="gsi" type="button">เข้าสู่ระบบ</button><button class="sec" id="gsu" type="button">สมัครใหม่</button></div><button class="lk" id="gfg" type="button">ลืมรหัสผ่าน</button></div><button class="pri" id="gin" type="button" hidden>เข้าสมุดของฉัน</button><div id="gimp" class="col" hidden><p class="mute">พบข้อมูลเดิมที่จดไว้ในเครื่องนี้ ต้องการนำเข้ามาไว้ในสมุดของคุณไหม?</p><button class="pri" id="gimpY" type="button">นำเข้าข้อมูลเดิม</button><button class="sec" id="gimpN" type="button">เริ่มสมุดใหม่ที่ว่างเปล่า</button></div><p class="mute" style="font-size:13px">สมุดนี้เป็นของคุณคนเดียว ผูกกับบัญชีที่คุณเข้าสู่ระบบ คนอื่นในบ้านเข้ามาจะเห็นสมุดของเขาเอง ไม่เห็นของคุณ</p></div></div>
 <main>
 <header class="hdr"><div><h1>จดอย่างเร็ว</h1><p class="mute">พิมพ์เหมือนคุยกัน แล้วให้ AI จัดรายการให้</p><p class="mute"><span id="who"></span><button class="lk" id="out" type="button">ออกจากระบบ</button> <button class="lk" id="lockNow" type="button" hidden>🔒 ล็อคหน้าจอ</button> <button class="lk" id="pinBtn" type="button">⚙ ตั้งรหัส PIN</button> <button class="lk" id="aiKeyBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D92D20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 21 2M17 6l3 3M14 9l2.5 2.5"/></svg> key AI</button> <span id="sync" class="mute" role="status"></span></p></div></header>
 <div id="ro" role="alert" hidden>บัญชีนี้ดูได้อย่างเดียว บันทึกไม่ได้ ให้เจ้าของลิงก์ปรับสิทธิ์เป็น “ผู้ร่วมใช้งาน (Contributor)”</div>
@@ -330,13 +330,16 @@ function attLoad(f){if(!f)return;if(ATT.length>=6){say(h('div',{class:'warn'},'�
 const AIP=()=>{try{return localStorage.getItem('jot-ai-prov')==='gemini'?'gemini':'claude'}catch(e){return 'claude'}};
 const AIK=pv=>{try{return localStorage.getItem(pv==='gemini'?'jot-gem-key':'jot-ai-key')||''}catch(e){return ''}};
 let KC=null;
+const CMS={sonnet:'claude-sonnet-5-5',haiku:'claude-haiku-5-5'};
+const CM=()=>{try{return localStorage.getItem('jot-ai-model')==='haiku'?CMS.haiku:CMS.sonnet}catch(e){return CMS.sonnet}};
 function aiKeyCard(){if(KC&&KC.isConnected)KC.remove();let pv=AIP();const inp=h('input',{type:'password','aria-label':'API key',autocomplete:'off',style:'width:100%;margin-top:14px'});const m=h('p',{class:'mute',style:'margin:6px 0 0'});
 const NM={claude:'Claude',gemini:'Gemini'},PH={claude:'วาง key ที่ขึ้นต้นด้วย sk-ant-',gemini:'วาง key ที่ขึ้นต้นด้วย AIza หรือ AQ.'},RX={claude:/^sk-ant-/,gemini:/^(AIza|AQ\.)/},LS={claude:'jot-ai-key',gemini:'jot-gem-key'};
 const del=h('button',{class:'sec',type:'button',onclick:()=>{try{localStorage.removeItem(LS[pv])}catch(e){}b.remove();say('ลบ key '+NM[pv]+' ออกจากเครื่องนี้แล้ว')}},'ลบ key');
 const chips=['claude','gemini'].map(k=>h('button',{class:'chip',type:'button',onclick:()=>{pv=k;paint()}},NM[k]));
-const paint=()=>{chips.forEach((c,i)=>{const on=['claude','gemini'][i]===pv;c.setAttribute('aria-pressed',String(on));c.style.cssText=on?'background:var(--acc);color:var(--onacc);font-weight:700':''});inp.placeholder=PH[pv];inp.value='';m.textContent=AIK(pv)?'มี key '+NM[pv]+' ในเครื่องนี้แล้ว (วางใหม่เพื่อเปลี่ยน)':'';del.hidden=!AIK(pv)};
+const mnm={sonnet:'Sonnet (แม่นกว่า)',haiku:'Haiku (ถูกกว่า)'};const mchips=['sonnet','haiku'].map(k=>h('button',{class:'chip',type:'button',onclick:()=>{try{localStorage.setItem('jot-ai-model',k)}catch(e){}paint()}},mnm[k]));const mrow=h('div',{class:'acts',style:'margin-top:10px'},...mchips);
+const paint=()=>{mrow.hidden=pv!=='claude';mchips.forEach((c,i)=>{const on=(['sonnet','haiku'][i]==='haiku')===(CM()===CMS.haiku);c.setAttribute('aria-pressed',String(on));c.style.cssText=on?'background:var(--acc);color:var(--onacc);font-weight:700':''});chips.forEach((c,i)=>{const on=['claude','gemini'][i]===pv;c.setAttribute('aria-pressed',String(on));c.style.cssText=on?'background:var(--acc);color:var(--onacc);font-weight:700':''});inp.placeholder=PH[pv];inp.value='';m.textContent=AIK(pv)?'มี key '+NM[pv]+' ในเครื่องนี้แล้ว (วางใหม่เพื่อเปลี่ยน)':'';del.hidden=!AIK(pv)};
 const save=h('button',{class:'pri',type:'button',onclick:()=>{const v=inp.value.trim();if(!v&&AIK(pv)){try{localStorage.setItem('jot-ai-prov',pv)}catch(e){}b.remove();say('ใช้ '+NM[pv]+' แล้ว ✓');return}if(!RX[pv].test(v)){m.textContent='key '+NM[pv]+' ต้องขึ้นต้นด้วย '+(pv==='gemini'?'AIza หรือ AQ.':'sk-ant-');return}try{localStorage.setItem(LS[pv],v);localStorage.setItem('jot-ai-prov',pv)}catch(e){m.textContent='เครื่องนี้เก็บ key ไม่ได้ (ปิดโหมดส่วนตัวแล้วลองใหม่)';return}b.remove();say('บันทึก key แล้ว ใช้ '+NM[pv]+' ✓ พิมพ์รายการได้เลย')}},'บันทึก');
-const b=say(h('div',{},h('b',{},'ตั้งค่า AI'),h('p',{class:'mute',style:'margin:4px 0 8px'},'เลือกผู้ให้บริการ แล้ววางคีย์ คีย์เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์เว็บ ต้องใส่ทีละเครื่อง'),h('div',{class:'acts'},...chips),inp,m,h('div',{class:'acts',style:'margin-top:10px'},save,del)));KC=b;paint();if(!$('sheet').hidden)inp.focus()}
+const b=say(h('div',{},h('b',{},'ตั้งค่า AI'),h('p',{class:'mute',style:'margin:4px 0 8px'},'เลือกผู้ให้บริการ แล้ววางคีย์ คีย์เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์เว็บ ต้องใส่ทีละเครื่อง'),h('div',{class:'acts'},...chips),mrow,inp,m,h('div',{class:'acts',style:'margin-top:10px'},save,del)));KC=b;paint();if(!$('sheet').hidden)inp.focus()}
 async function submit(){
 const text=$('txt').value.trim();if(!text&&!ATT.length)return;mine(text||'📷 รูปแนบ '+ATT.length+' รูป');$('txt').value='';
 const prov=AIP(),aiKey=()=>AIK(prov);
@@ -346,7 +349,7 @@ const sample={json:async m=>{if(prov==='gemini'){const contents=m.map(x=>({role:
 const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':aiKey()},body:JSON.stringify({contents,generationConfig:{responseMimeType:'application/json',maxOutputTokens:3000}})});
 if(!r.ok){const tx=await r.text().catch(()=>'');if(r.status===401||r.status===403||(r.status===400&&/API key|API_KEY/i.test(tx)))throw bad();throw http(r.status)}
 const j=await r.json();const t=((j.candidates||[])[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('');return clean(t)}
-const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:3000,messages:m})});if(r.status===401)throw bad();if(!r.ok)throw http(r.status);const j=await r.json();return clean((j.content||[]).map(c=>c.text||'').join(''))}};
+const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:CM(),max_tokens:3000,messages:m})});if(r.status===401)throw bad();if(!r.ok)throw http(r.status);const j=await r.json();return clean((j.content||[]).map(c=>c.text||'').join(''))}};
 const ctx=JSON.stringify({today:today(),groups:S.groups.map(g=>({name:g.name,accounts:Object.keys(GS[g.id].bal),open:GS[g.id].fut.filter(f=>f.total-f.done>0).map(f=>({type:f.type,party:f.party,remaining:f.total-f.done,principal:f.principal}))}))});
 const uc=t=>ATT.length?[...ATT.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:t}]:t;const imgNote=ATT.length?' (แนบรูปสลิปหรือใบเสร็จมา '+ATT.length+' รูป แต่ละรูปคือ 1 รายการ ให้อ่านยอดเงิน ชื่อร้านหรือผู้รับ วันที่ จากทุกรูป แล้วจัดเป็นรายการแยกกัน ถ้าไม่ชัดหรือขาดข้อมูลให้ถาม)':'';
 const msgs=pending.length?[...pending,{role:'user',content:uc(text+imgNote||'อ่านรูปนี้แล้วจดรายการให้')}]:[{role:'user',content:uc(PROMPT+'\nข้อมูลปัจจุบัน: '+ctx+'\nข้อความผู้ใช้: '+(text||'-')+imgNote)}];
@@ -570,10 +573,10 @@ h('div',{class:'acts'},h('button',{class:'pri',onclick:()=>{add(s.tr.map(x=>({ki
 return h('div',{class:'col'},b,det)}))}
 rebuild();render();
 (async()=>{const g=id=>document.getElementById(id);
-const stop=m=>{g('gtxt').textContent=m;g('gin').hidden=true;g('gauth').hidden=true};
+const stop=m=>{g('gate').classList.remove('quiet');g('gtxt').textContent=m;g('gin').hidden=true;g('gauth').hidden=true};
 const EMPTY0=()=>({bal:{'เงินสด':0},inc:0,exp:0,fut:[],log:[]});
 let api;try{api=await window.__fb}catch(e){stop(e&&e.message==='nocfg'?'ยังไม่ได้ใส่ค่า Firebase config ในไฟล์ (ดูบรรทัดบนสุดของ <script>)':'โหลด Firebase ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วเปิดใหม่อีกครั้ง');return}
-window.__api=api;DB=true;
+window.__api=api;DB=true;setTimeout(()=>g('gate').classList.remove('quiet'),3500);
 const errTh=e=>{const c=(e&&e.code)||'';return({'auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/missing-password':'ใส่รหัสผ่านด้วย','auth/weak-password':'รหัสผ่านสั้นไป ใช้อย่างน้อย 6 ตัว','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว ลองกด เข้าสู่ระบบ','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ไม่พบอีเมลนี้','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่แล้วลองใหม่','auth/network-request-failed':'อินเทอร์เน็ตมีปัญหา','auth/popup-closed-by-user':'','auth/unauthorized-domain':'โดเมนนี้ยังไม่ได้อนุญาตใน Firebase Auth (Authorized domains)'})[c]??'เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้ง'};
 const run=async f=>{g('gerr').textContent='';try{await f()}catch(e){g('gerr').textContent=errTh(e)}};
 const em=()=>g('gem').value.trim(),pw=()=>g('gpw').value;
@@ -582,7 +585,7 @@ g('gsi').onclick=()=>run(()=>api.signIn(em(),pw()));
 g('gsu').onclick=()=>run(()=>api.signUp(em(),pw()));
 g('gfg').onclick=()=>run(async()=>{if(!em()){g('gerr').textContent='ใส่อีเมลก่อน แล้วกดลืมรหัสผ่านอีกครั้ง';return}await api.reset(em());g('gtxt').textContent='ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลแล้ว'});
 const blank=()=>{setState(EMPTY0());rebuild();render()};
-const showAuth=()=>{loaded=false;UID=null;g('gwho').textContent='';g('gin').hidden=true;g('gimp').hidden=true;g('gauth').hidden=false;g('gtxt').textContent='เข้าสู่ระบบเพื่อเปิดสมุดของคุณ';g('gate').hidden=false;g('gpw').value=''};
+const showAuth=()=>{loaded=false;UID=null;g('gwho').textContent='';g('gin').hidden=true;g('gimp').hidden=true;g('gauth').hidden=false;g('gtxt').textContent='เข้าสู่ระบบเพื่อเปิดสมุดของคุณ';g('gate').classList.remove('quiet');g('gate').hidden=false;g('gpw').value=''};
 let aiAuto=false;const enter0=()=>{g('gate').hidden=true;setSync('');rebuild();render();if(!aiAuto&&/[?&]ai=1\b/.test(location.search)){aiAuto=true;setTimeout(()=>{try{openChat()}catch(e){}},150)}};
 let PIN=null,pinCb=null,pinMode='',pinBuf='',pinTmp='',pinFail=0,pinLockUntil=0,hiddenAt=0,pinRelock=false;
 const sha=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let x=5381;for(const c of t)x=(x*33^c.charCodeAt(0))>>>0;return 'f'+x}};
@@ -621,9 +624,9 @@ g('gauth').hidden=true;g('gerr').textContent='';g('gwho').textContent=nm;g('gtxt
 g('gin').onclick=async()=>{g('gerr').textContent='';g('gin').disabled=true;g('gtxt').textContent='กำลังเปิดสมุด…';
 try{const t=await fetchTxt();
 if(t){lastTxt=t;setState(JSON.parse(t));loaded=true;enter();return}
-if(LOCALRAW){g('gin').hidden=true;g('gimp').hidden=false;g('gtxt').textContent='สมุดของคุณยังว่างอยู่'}
+if(LOCALRAW){g('gate').classList.remove('quiet');g('gin').hidden=true;g('gimp').hidden=false;g('gtxt').textContent='สมุดของคุณยังว่างอยู่'}
 else{setState(EMPTY0());loaded=true;enter();save()}
-}catch(e){g('gerr').textContent='เปิดสมุดไม่สำเร็จ ลองใหม่อีกครั้ง'}finally{g('gin').disabled=false}};
+}catch(e){g('gate').classList.remove('quiet');g('gerr').textContent='เปิดสมุดไม่สำเร็จ ลองใหม่อีกครั้ง'}finally{g('gin').disabled=false}};
 g('gimpY').onclick=()=>{try{setState(JSON.parse(LOCALRAW))}catch(e){setState(EMPTY0())}loaded=true;g('gimp').hidden=true;enter();save()};
 g('gimpN').onclick=()=>{setState(EMPTY0());loaded=true;g('gimp').hidden=true;enter();save()};
 })();
