@@ -100,6 +100,7 @@ button.lkR,button.lkG{padding-inline:12px}button.lkR{background:#f6c9c4}button.l
 .det{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:6px}
 textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:none;min-height:46px}
 .ai .warn{color:var(--warnink)}
+.dots{display:flex;gap:8px;align-items:center;padding:6px 4px}.dots i{width:10px;height:10px;border-radius:50%;animation:dt 1s infinite ease-in-out}.dots i:nth-child(1){background:#5b5bd6}.dots i:nth-child(2){background:#3fae5c;animation-delay:.15s}.dots i:nth-child(3){background:#4a90e2;animation-delay:.3s}@keyframes dt{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}@media (prefers-reduced-motion:reduce){.dots i{animation:none}}
 .acts{display:flex;gap:8px;margin-top:10px}
 .ic{flex:none;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:20px}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -354,13 +355,13 @@ const ctx=JSON.stringify({today:today(),groups:S.groups.map(g=>({name:g.name,acc
 const uc=t=>ATT.length?[...ATT.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:t}]:t;const imgNote=ATT.length?' (แนบรูปสลิปหรือใบเสร็จมา '+ATT.length+' รูป แต่ละรูปคือ 1 รายการ ให้อ่านยอดเงิน ชื่อร้านหรือผู้รับ วันที่ จากทุกรูป แล้วจัดเป็นรายการแยกกัน ถ้าไม่ชัดหรือขาดข้อมูลให้ถาม)':'';
 const msgs=pending.length?[...pending,{role:'user',content:uc(text+imgNote||'อ่านรูปนี้แล้วจดรายการให้')}]:[{role:'user',content:uc(PROMPT+'\nข้อมูลปัจจุบัน: '+ctx+'\nข้อความผู้ใช้: '+(text||'-')+imgNote)}];
 const keepAtt=ATT;ATT=[];attShow();
-$('go').disabled=true;$('go').textContent='กำลังคิด…';
-try{const r=await sample.json(msgs,{cache:false});
+$('go').disabled=true;const typ=say(h('div',{class:'dots','aria-label':'กำลังคิด'},h('i',{}),h('i',{}),h('i',{})));
+try{const r=await sample.json(msgs,{cache:false});typ.remove();
 if(r&&r.status==='ask'){pending=[...msgs,{role:'assistant',content:JSON.stringify(r)}];$('txt').value='';say(h('div',{class:'warn'},String(r.question||'ขอข้อมูลเพิ่มหน่อยครับ')))}
 else if(r&&Array.isArray(r.entries)){pending=[];preview(r)}
 else throw new Error('bad')}
 catch(err){if(err&&err.code==='badkey'){try{localStorage.removeItem(prov==='gemini'?'jot-gem-key':'jot-ai-key')}catch(e){}$('txt').value=text;ATT=keepAtt;attShow();say(h('div',{class:'warn'},'key ไม่ถูกต้องหรือหมดอายุ กรุณาใส่ใหม่'));aiKeyCard()}else if(err&&err.code==='http429')say(h('div',{class:'warn'},prov==='gemini'?'ใช้ถี่เกินไปหรือโควตาฟรีวันนี้หมด รอสักครู่หรือลองพรุ่งนี้':'ใช้ถี่เกินไป รอสักครู่แล้วลองใหม่'));else if(prov==='claude'&&err&&(err.code==='http400'||err.code==='http402'))say(h('div',{class:'warn'},'เครดิตอาจหมด ตรวจที่ console.anthropic.com > Billing'));else say(h('div',{class:'warn'},'ตอนนี้อ่านข้อความไม่ได้ ลองอีกครั้งในอีกสักครู่'))}
-$('go').disabled=false;$('go').textContent='ส่ง'}
+typ.remove();$('go').disabled=false}
 $('go').onclick=submit;$('attBtn').onclick=()=>$('attF').click();$('attF').onchange=e=>{[...e.target.files].forEach(attLoad);e.target.value=''};$('aiKeyBtn').onclick=()=>{openChat();aiKeyCard()};$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden||!$('calc').hidden)closeCfm();else closeChat()}});
 $('chips').replaceChildren(...CHIPS.map(c=>h('button',{class:'chip',onclick:()=>{$('txt').value=c;$('txt').focus()}},c)));
 
