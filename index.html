@@ -56,7 +56,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px
 #fabs button{padding:14px 20px;border-radius:28px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 #fab:disabled{opacity:.55;background:var(--soft);color:var(--mute);box-shadow:none}
 #fabM{background:var(--warnink);color:var(--bg)}
-#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:6}
+#scrim{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;background:rgba(0,0,0,.45);z-index:6}
+html:has(#scrim:not([hidden])){background:color-mix(in srgb,var(--bg) 55%,#000)}
 #sheet,#msheet{position:fixed;left:50%;top:calc(var(--vvt,0px) + var(--vvh,100dvh) / 2);transform:translate(-50%,-50%);width:min(88vw,460px);height:min(max(52dvh,380px),calc(var(--vvh,100dvh) - 24px));background:var(--bg);border-radius:28px;border:1px solid var(--line);box-shadow:0 8px 32px rgba(0,0,0,.4);z-index:7;display:flex;flex-direction:column;padding:14px;gap:8px;box-sizing:border-box}
 #sheet[hidden],#scrim[hidden]{display:none}
 #msheet{height:min(68dvh,calc(var(--vvh,100dvh) - 24px))}
@@ -81,7 +82,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card)
 .ok{color:var(--acc);font-size:13px}.bad{color:var(--neg);font-size:13px}
 .hint{background:var(--warn);color:var(--warnink);text-align:left;width:100%;border-radius:10px;padding:10px 12px;font-size:13px}
 .del{padding:4px 10px;font-size:12px;white-space:nowrap;align-self:flex-start}
-#scrim2{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:8}
+#scrim2{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;background:rgba(0,0,0,.55);z-index:8}
 #cfm,#okp,#calc{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80vw,340px);background:var(--card);border-radius:24px;padding:18px;z-index:9;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);box-sizing:border-box}
 #cfmT{font-weight:700;font-size:17px}
 #cfm .acts button,#okp .acts button{flex:1}
@@ -201,7 +202,6 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 <div class="hd"><b>จดด้วย Ai</b><button class="sec" id="close" aria-label="ปิด">✕</button></div>
 <div id="chatpane">
 <div id="msgs" aria-live="polite"></div>
-<div id="chips"></div>
 <div id="attPrev" hidden></div>
 <div id="box"><button class="sec" id="attBtn" type="button" aria-label="แนบรูปสลิปหรือใบเสร็จ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button><input type="file" id="attF" accept="image/*" multiple hidden><textarea id="txt" rows="1" placeholder="เช่น จ่ายชวนชม 2000 สด 600 โอน kbank 1400" aria-label="พิมพ์รายการ"></textarea><button class="pri" id="go">ส่ง</button></div>
 </div>
@@ -215,7 +215,6 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 const KEY='jot-fast-v1';
 const KINDS=['income','expense','lend','borrow','collect','repay','transfer','receivable','payable','opening'];
 const LABEL={income:'รับ',expense:'จ่าย',lend:'ให้ยืม',borrow:'ไปยืม',collect:'รับคืนจาก',repay:'จ่ายคืนให้',transfer:'โอนย้าย',receivable:'ค้างรับ (hold)',payable:'ค้างจ่าย (hold)',opening:'ตั้งยอดตั้งต้น'};
-const CHIPS=['ตั้งยอด สด 2000 kbank 12000','จ่ายชวนชม 2000 สด 600 โอน kbank 1400','ตี๋ยืม 1500 โอนจาก kbank','ตี๋คืน 500 เข้า clicx','สอนพิเศษใบปอ 300 ยังไม่จ่าย'];
 const PROMPT=`คุณคือผู้ช่วยจดบัญชีรับจ่ายของร้านเล็กๆ ผู้ใช้พิมพ์ภาษาพูดสั้นๆ ให้แปลงเป็นรายการ ตอบเป็น JSON เท่านั้น ไม่มีข้อความอื่น ไม่มี code fence
 รูปแบบ: {"status":"ok" หรือ "ask","question":"คำถามสั้นๆ ภาษาไทย (เฉพาะ ask)","entries":[{"kind":"...","party":"ชื่อคน/ร้าน","item":"รายการ","amount":ตัวเลข,"lines":[{"channel":"เงินสด หรือชื่อบัญชี","amount":ตัวเลข}],"to":"บัญชีปลายทาง (เฉพาะ transfer)","date":"YYYY-MM-DD ใส่เมื่อผู้ใช้ระบุวัน (เช่น เมื่อวาน วันที่ 5) คำนวณจาก today ในข้อมูลปัจจุบัน ไม่ระบุให้เว้นว่าง","group":"ชื่อกลุ่มจาก groups ที่ผู้ใช้ระบุ ไม่ระบุให้เว้นว่าง"}]}
 kind: income=รายรับจริง (ขายของ ค่าแรง ได้เงินให้เปล่า); expense=รายจ่ายจริง; lend=เราให้คนอื่นยืมเงิน; borrow=เราไปยืมเงินคนอื่น; collect=คนที่ยืมเรา/ค้างจ่ายเรา จ่ายมาให้เรา; repay=เราจ่ายคืนเงินยืมหรือชำระของที่ค้างจ่าย; transfer=โอนย้ายระหว่างบัญชีของเราเอง (ไม่ใช่รายรับ/จ่าย); receivable=ทำงานหรือขายแล้วแต่ยังไม่ได้รับเงิน; payable=รับของแล้วแต่ยังไม่จ่ายเงิน; opening=ตั้งยอดตั้งต้นบัญชี
@@ -362,9 +361,13 @@ else if(r&&Array.isArray(r.entries)){pending=[];preview(r)}
 else throw new Error('bad')}
 catch(err){if(err&&err.code==='badkey'){try{localStorage.removeItem(prov==='gemini'?'jot-gem-key':'jot-ai-key')}catch(e){}$('txt').value=text;ATT=keepAtt;attShow();say(h('div',{class:'warn'},'key ไม่ถูกต้องหรือหมดอายุ กรุณาใส่ใหม่'));aiKeyCard()}else if(err&&err.code==='http429')say(h('div',{class:'warn'},prov==='gemini'?'ใช้ถี่เกินไปหรือโควตาฟรีวันนี้หมด รอสักครู่หรือลองพรุ่งนี้':'ใช้ถี่เกินไป รอสักครู่แล้วลองใหม่'));else if(prov==='claude'&&err&&(err.code==='http400'||err.code==='http402'))say(h('div',{class:'warn'},'เครดิตอาจหมด ตรวจที่ console.anthropic.com > Billing'));else say(h('div',{class:'warn'},'ตอนนี้อ่านข้อความไม่ได้ ลองอีกครั้งในอีกสักครู่'))}
 typ.remove();$('go').disabled=false}
+/* ล็อกหน้าด้านหลังไม่ให้เลื่อนเมื่อมี popup เปิด */
+(()=>{const scr=$('scrim');let on=false,ly=0;const st=document.body.style;
+const sync=()=>{const want=!scr.hidden;if(want&&!on){on=true;ly=window.scrollY||0;st.position='fixed';st.top=-ly+'px';st.left='0';st.right='0';st.width='100%'}else if(!want&&on){on=false;st.position='';st.top='';st.left='';st.right='';st.width='';window.scrollTo(0,ly)}};
+new MutationObserver(sync).observe(scr,{attributes:true,attributeFilter:['hidden']});
+scr.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});sync()})();
 $('go').onclick=submit;$('attBtn').onclick=()=>$('attF').click();$('attF').onchange=e=>{[...e.target.files].forEach(attLoad);e.target.value=''};$('aiKeyBtn').onclick=()=>{openChat();aiKeyCard()};$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden||!$('calc').hidden)closeCfm();else closeChat()}});
 
-$('chips').replaceChildren(...CHIPS.map(c=>h('button',{class:'chip',onclick:()=>{$('txt').value=c;$('txt').focus()}},c)));
 
 const MK=[['expense','จ่าย'],['income','รับ'],['lend','ให้ยืม'],['borrow','ไปยืม'],['collect','รับคืน'],['repay','จ่ายคืน'],['transfer','โอนย้ายระหว่างบัญชีตัวเอง'],['receivable','ค้างรับ (ยังไม่ได้รับเงิน)'],['payable','ค้างจ่าย (ยังไม่ได้จ่าย)'],['opening','ตั้งยอดตั้งต้น']];
 const toTop=()=>{const f=()=>{$('manual').scrollTop=0;$('msheet').scrollTop=0};f();requestAnimationFrame(f);setTimeout(f,60)};
