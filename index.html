@@ -57,7 +57,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px
 #fab:disabled{opacity:.55;background:var(--soft);color:var(--mute);box-shadow:none}
 #fabM{background:var(--warnink);color:var(--bg)}
 #scrim{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;background:rgba(0,0,0,.45);z-index:6}
-html:has(#scrim:not([hidden])){background:color-mix(in srgb,var(--bg) 55%,#000)}
+html:has(#scrim:not([hidden])),html:has(#scrim:not([hidden])) body{background:color-mix(in srgb,var(--bg) 55%,#000)}
 #sheet,#msheet{position:fixed;left:50%;top:calc(var(--vvt,0px) + var(--vvh,100dvh) / 2);transform:translate(-50%,-50%);width:min(88vw,460px);height:min(max(52dvh,380px),calc(var(--vvh,100dvh) - 24px));background:var(--bg);border-radius:28px;border:1px solid var(--line);box-shadow:0 8px 32px rgba(0,0,0,.4);z-index:7;display:flex;flex-direction:column;padding:14px;gap:8px;box-sizing:border-box}
 #sheet[hidden],#scrim[hidden]{display:none}
 #msheet{height:min(68dvh,calc(var(--vvh,100dvh) - 24px))}
