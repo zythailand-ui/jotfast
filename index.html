@@ -366,7 +366,7 @@ typ.remove();$('go').disabled=false}
 const sync=()=>{const want=!scr.hidden;if(want&&!on){on=true;ly=window.scrollY||0;st.position='fixed';st.top=-ly+'px';st.left='0';st.right='0';st.width='100%'}else if(!want&&on){on=false;st.position='';st.top='';st.left='';st.right='';st.width='';window.scrollTo(0,ly)}};
 new MutationObserver(sync).observe(scr,{attributes:true,attributeFilter:['hidden']});
 scr.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});sync()})();
-$('go').onclick=submit;$('attBtn').onclick=()=>$('attF').click();$('attF').onchange=e=>{[...e.target.files].forEach(attLoad);e.target.value=''};$('aiKeyBtn').onclick=()=>{openChat();aiKeyCard()};$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden||!$('calc').hidden)closeCfm();else closeChat()}});
+$('go').addEventListener('mousedown',e=>e.preventDefault());$('go').onclick=()=>{$('txt').focus();submit()};$('attBtn').onclick=()=>$('attF').click();$('attF').onchange=e=>{[...e.target.files].forEach(attLoad);e.target.value=''};$('aiKeyBtn').onclick=()=>{openChat();aiKeyCard()};$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden||!$('calc').hidden)closeCfm();else closeChat()}});
 
 
 const MK=[['expense','จ่าย'],['income','รับ'],['lend','ให้ยืม'],['borrow','ไปยืม'],['collect','รับคืน'],['repay','จ่ายคืน'],['transfer','โอนย้ายระหว่างบัญชีตัวเอง'],['receivable','ค้างรับ (ยังไม่ได้รับเงิน)'],['payable','ค้างจ่าย (ยังไม่ได้จ่าย)'],['opening','ตั้งยอดตั้งต้น']];
