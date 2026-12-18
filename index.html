@@ -367,6 +367,9 @@ else if(r&&Array.isArray(r.entries)){pending=[];preview(r)}
 else throw new Error('bad')}
 catch(err){if(err&&err.code==='badkey'){try{localStorage.removeItem(prov==='gemini'?'jot-gem-key':'jot-ai-key')}catch(e){}$('txt').value=text;ATT=keepAtt;attShow();say(h('div',{class:'warn'},'key ไม่ถูกต้องหรือหมดอายุ กรุณาใส่ใหม่'));aiKeyCard()}else if(err&&err.code==='http429')say(h('div',{class:'warn'},prov==='gemini'?'ใช้ถี่เกินไปหรือโควตาฟรีวันนี้หมด รอสักครู่หรือลองพรุ่งนี้':'ใช้ถี่เกินไป รอสักครู่แล้วลองใหม่'));else if(err&&/credit balance/i.test(err.detail||''))say(h('div',{class:'warn'},'เครดิตหมดจริง ตรวจที่ console.anthropic.com > Billing'));else say(h('div',{class:'warn'},'ตอนนี้อ่านข้อความไม่ได้ ลองอีกครั้งในอีกสักครู่'+(err&&/^http/.test(err.code||'')?' ('+err.code.slice(4)+(err.detail?': '+err.detail:'')+')':'')))}
 typ.remove();$('go').disabled=false}
+/* กันซูมด้วยสองนิ้ว (iOS ไม่สนใจ user-scalable=no) */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 /* ล็อกหน้าด้านหลังไม่ให้เลื่อนเมื่อมี popup เปิด */
 (()=>{const scr=$('scrim');let on=false,ly=0;const st=document.body.style;
 const sync=()=>{const want=!scr.hidden;if(want&&!on){on=true;ly=window.scrollY||0;st.position='fixed';st.top=-ly+'px';st.left='0';st.right='0';st.width='100%'}else if(!want&&on){on=false;st.position='';st.top='';st.left='';st.right='';st.width='';window.scrollTo(0,ly)}};
