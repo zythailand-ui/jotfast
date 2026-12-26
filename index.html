@@ -54,6 +54,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px
 #fab[hidden]{display:none!important}
 #fabs{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:5}
 #fabs button{padding:14px 20px;border-radius:28px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#fabs .frow{display:flex;gap:10px;align-items:center}
+#fabs #fabC{width:50px;height:50px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#c62828;color:#fff}
 #fab:disabled{opacity:.55;background:var(--soft);color:var(--mute);box-shadow:none}
 #fabM{background:var(--warnink);color:var(--bg)}
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:6}
@@ -67,8 +69,10 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px
 .me{align-self:flex-end;background:var(--acc);color:var(--onacc);border-bottom-right-radius:4px}
 .ai{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
 .ai .row{padding:2px 0}
-#box{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
-#go{flex:1 0 100%;min-height:54px;font-size:19px;font-weight:700;border-radius:14px}#attBtn{padding:10px 12px;min-height:44px}#attPrev{display:flex;align-items:center;gap:10px;margin:0 0 8px;flex-wrap:wrap;padding-top:6px}#attPrev[hidden]{display:none}#attPrev img{height:56px;width:56px;object-fit:cover;border-radius:10px;border:1.5px solid var(--line)}
+#box{display:flex;flex-direction:column;gap:8px}
+#box .br{display:flex;gap:8px;align-items:flex-end}
+#go{flex:1;min-width:0;min-height:54px;font-size:19px;font-weight:700;border-radius:14px}
+#calcChat{flex:0 0 58px;min-height:54px;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#c62828;color:#fff}#attBtn{padding:10px 12px;min-height:44px}#attPrev{display:flex;align-items:center;gap:10px;margin:0 0 8px;flex-wrap:wrap;padding-top:6px}#attPrev[hidden]{display:none}#attPrev img{height:56px;width:56px;object-fit:cover;border-radius:10px;border:1.5px solid var(--line)}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:6px}
 .tab{flex:1;background:var(--line);color:var(--ink);border-radius:10px;padding:8px}
@@ -190,7 +194,7 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 </div>
 <div id="pg-list" hidden><section class="card"><h2>รายการในอนาคต</h2><div id="future"></div></section>
 <section class="card"><h2>ล่าสุด</h2><div id="log"></div></section></div>
-<div id="fabs"><button class="pri" id="fab">💬 จดด้วย Ai</button><button class="pri" id="fabM">✍️ จดแบบ manual</button></div>
+<div id="fabs"><div class="frow"><button class="pri" id="fabC" type="button" aria-label="เครื่องคิดเลข"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx=".8" fill="currentColor" stroke="none" opacity=".45"/><circle cx="9" cy="13" r=".8" fill="currentColor"/><circle cx="12" cy="13" r=".8" fill="currentColor"/><circle cx="15" cy="13" r=".8" fill="currentColor"/><circle cx="9" cy="16.5" r=".8" fill="currentColor"/><circle cx="12" cy="16.5" r=".8" fill="currentColor"/><circle cx="15" cy="16.5" r=".8" fill="currentColor"/></svg></button><button class="pri" id="fab">💬 จดด้วย Ai</button></div><button class="pri" id="fabM">✍️ จดแบบ manual</button></div>
 <div id="scrim" hidden></div>
 <div id="scrim2" hidden></div>
 <div id="amgr" role="dialog" aria-label="จัดการบัญชี" hidden><div class="hd"><b>จัดการบัญชี</b><button class="sec" id="amclose" type="button" aria-label="ปิด">✕</button></div><label class="f" id="amgw">บัญชี<div class="sel"><select id="amg" aria-label="บัญชี"></select></div></label><div id="amlist" class="col"></div><div class="col"><input id="amnew" placeholder="ชื่อบัญชีใหม่ เช่น scb-1234" aria-label="ชื่อบัญชีใหม่"><div class="gr"><input id="amopen" inputmode="decimal" placeholder="ยอดตั้งต้น (ถ้ามี)" aria-label="ยอดตั้งต้น"><button class="pri" id="amadd" type="button">เพิ่ม</button></div></div><p class="bad" id="amsg"></p></div>
@@ -204,7 +208,7 @@ button,.chip,.calcb,#pkeys button,#ckeys button{-webkit-user-select:none;user-se
 <div id="chatpane">
 <div id="msgs" aria-live="polite"></div>
 <div id="attPrev" hidden></div>
-<div id="box"><button class="sec" id="attBtn" type="button" aria-label="แนบรูปสลิปหรือใบเสร็จ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button><input type="file" id="attF" accept="image/*" multiple hidden><textarea id="txt" rows="1" placeholder="เช่น จ่ายชวนชม 2000 สด 600 โอน kbank 1400" aria-label="พิมพ์รายการ"></textarea><button class="pri" id="go">ส่ง</button></div>
+<div id="box"><div class="br"><button class="sec" id="attBtn" type="button" aria-label="แนบรูปสลิปหรือใบเสร็จ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button><input type="file" id="attF" accept="image/*" multiple hidden><textarea id="txt" rows="1" placeholder="เช่น จ่ายชวนชม 2000 สด 600 โอน kbank 1400" aria-label="พิมพ์รายการ"></textarea></div><div class="br"><button class="sec" id="calcChat" type="button" aria-label="เปิดเครื่องคิดเลข"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx=".8" fill="currentColor" stroke="none" opacity=".35"/><circle cx="9" cy="13" r=".7" fill="currentColor"/><circle cx="12" cy="13" r=".7" fill="currentColor"/><circle cx="15" cy="13" r=".7" fill="currentColor"/><circle cx="9" cy="16.5" r=".7" fill="currentColor"/><circle cx="12" cy="16.5" r=".7" fill="currentColor"/><circle cx="15" cy="16.5" r=".7" fill="currentColor"/></svg></button><button class="pri" id="go">ส่ง</button></div></div>
 </div>
 </div>
 <div id="msheet" role="dialog" aria-label="จดแบบ manual" hidden>
@@ -378,13 +382,14 @@ new MutationObserver(sync).observe(scr,{attributes:true,attributeFilter:['hidden
 scr.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});sync()})();
 $('msgs').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('msgs').addEventListener('click',e=>{if(!e.target.closest('button')||$('sheet').hidden)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;$('txt').focus()});
-$('go').addEventListener('mousedown',e=>e.preventDefault());$('go').onclick=()=>{$('txt').focus();submit()};$('attBtn').onclick=()=>$('attF').click();$('attF').onchange=e=>{[...e.target.files].forEach(attLoad);e.target.value=''};$('aiKeyBtn').onclick=()=>{openChat();aiKeyCard()};$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden||!$('calc').hidden)closeCfm();else closeChat()}});
+$('go').addEventListener('mousedown',e=>e.preventDefault());$('go').onclick=()=>{$('txt').focus();submit()};
+$('calcChat').onclick=()=>{const t=$('txt');t.blur();openCalc('',v=>{if(!calcEx)return;const s=String(v),a=t.selectionStart==null?t.value.length:t.selectionStart,b=t.selectionEnd==null?a:t.selectionEnd,pre=t.value.slice(0,a),post=t.value.slice(b),sp=pre&&!/\s$/.test(pre)?' ':'';t.value=pre+sp+s+post;const p=(pre+sp+s).length;t.focus();try{t.setSelectionRange(p,p)}catch(e){}})};$('attBtn').onclick=()=>$('attF').click();$('attF').onchange=e=>{[...e.target.files].forEach(attLoad);e.target.value=''};$('aiKeyBtn').onclick=()=>{openChat();aiKeyCard()};$('fab').onclick=openChat;$('close').onclick=closeChat;$('scrim').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden||!$('okp').hidden||!$('calc').hidden)closeCfm();else closeChat()}});
 
 
 const MK=[['expense','จ่าย'],['income','รับ'],['lend','ให้ยืม'],['borrow','ไปยืม'],['collect','รับคืน'],['repay','จ่ายคืน'],['transfer','โอนย้ายระหว่างบัญชีตัวเอง'],['receivable','ค้างรับ (ยังไม่ได้รับเงิน)'],['payable','ค้างจ่าย (ยังไม่ได้จ่าย)'],['opening','ตั้งยอดตั้งต้น']];
 const toTop=()=>{const f=()=>{$('manual').scrollTop=0;$('msheet').scrollTop=0};f();requestAnimationFrame(f);setTimeout(f,60)};
 const openManual=()=>{$('sheet').hidden=true;$('scrim').hidden=false;$('msheet').hidden=false;buildManual();toTop()};
-$('fabM').onclick=openManual;$('mclose').onclick=closeChat;
+$('fabM').onclick=openManual;$('fabC').onclick=()=>openCalc('',null);$('scrim2').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});$('mclose').onclick=closeChat;
 function buildManual(note){
 const MKX=[['expense','จ่ายเงิน'],['income','รับเงิน'],['lend','ให้ยืม'],['collect','รับคืน'],['borrow','ไปยืม'],['repay','จ่ายคืน'],['receivable','ค้างรับ'],['payable','ค้างจ่าย'],['transfer','โอนย้ายบัญชี']];
 const PAIRS=[['expense','income'],['lend','collect'],['borrow','repay'],['receivable','payable']];
@@ -460,7 +465,7 @@ for(let k=0;k<ops.length;){if(ops[k]==='×'||ops[k]==='÷'){if(ops[k]==='÷'&&nu
 let r=nums[0];ops.forEach((o,k)=>{r=o==='+'?r+nums[k+1]:r-nums[k+1]});return Math.round(r*100)/100}
 let calcEx='',calcCb=null;
 const calcShow=()=>{$('cEx').textContent=calcEx||'0';const v=calcEval(calcEx);$('cRes').textContent=v===null?'':'= '+v.toLocaleString('en-US',{maximumFractionDigits:2})};
-function openCalc(init,cb){calcEx=init?String(init):'';calcCb=cb;calcShow();$('scrim2').hidden=false;$('calc').hidden=false}
+function openCalc(init,cb){calcEx=init?String(init):'';calcCb=cb;$('cUse').hidden=!cb;$('cCancel').textContent=cb?'ยกเลิก':'ปิด';calcShow();$('scrim2').hidden=false;$('calc').hidden=false}
 function calcKey(k){if(k==='C')calcEx='';else if(k==='⌫')calcEx=calcEx.slice(0,-1);else if(k==='='){const v=calcEval(calcEx);if(v!==null)calcEx=String(v)}
 else if(/[+\-×÷]/.test(k)){if(!calcEx&&k!=='-')return;if(/[+\-×÷]$/.test(calcEx))calcEx=calcEx.slice(0,-1);calcEx+=k}
 else if(k==='.'){const last=calcEx.split(/[+\-×÷]/).pop();if(last.includes('.'))return;calcEx+=last===''?'0.':'.'}
