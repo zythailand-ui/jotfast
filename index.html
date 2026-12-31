@@ -228,7 +228,11 @@ kind: income=รายรับจริง (ขายของ ค่าแร�
 ถ้าขาดข้อมูลสำคัญ เช่น ประเภทไม่ชัด (เงินเข้าจากคนที่มีรายการค้างอยู่ใน open อาจเป็นรายรับหรือการคืนเงิน) ยอด เงินสดหรือโอน โอนบัญชีไหน หรือยอดแยกรวมไม่เท่ายอดรวม ให้ตอบ status=ask ถามทีละข้อสั้นๆ ห้ามเดา เมื่อผู้ใช้ตอบแล้วให้สรุป status=ok
 ชื่อบัญชี: ถ้าผู้ใช้พิมพ์คล้ายบัญชีที่มีในรายชื่อ ให้ใช้ชื่อตามรายชื่อ ถ้าไม่มี ใช้ชื่อที่ผู้ใช้พิมพ์ ข้อความเดียวมีได้หลาย entries
 กลุ่ม: ถ้าผู้ใช้ไม่ได้ระบุกลุ่ม ให้เว้น group ว่างไว้ และห้ามถามเรื่องกลุ่มเอง เพราะระบบจะถามเอง ชื่อบัญชีให้ดูจาก accounts ของกลุ่มที่ผู้ใช้ระบุ
-รูปแบบที่เคยจำไว้: ในข้อมูลปัจจุบันมี learned คือรายการที่ผู้ใช้เคยจดและยืนยันแล้ว (party, item, kind, channel, group, usualAmounts) ถ้าผู้รับเงินหรือร้านในข้อความหรือสลิปตรงหรือคล้ายกับ party ใน learned ให้ใช้ kind, item, channel และ group ที่จำไว้เป็นค่าเริ่มต้นเลย โดยไม่ต้องถามเรื่องเหล่านี้ (ใส่ชื่อ party ตามที่จำไว้เพื่อให้ตรงกันทุกครั้ง) ถ้าผู้ใช้พิมพ์ระบุอย่างอื่น ให้ยึดที่ผู้ใช้พิมพ์ ยอดเงินและวันที่ให้ใช้ตามสลิปหรือข้อความเท่านั้น usualAmounts ใช้ช่วยเดาประเภทได้อย่างเดียว ห้ามเอามาเป็นยอด ถ้าไม่มีใน learned ให้ทำตามกฎปกติ`;
+รูปแบบที่เคยจำไว้: ในข้อมูลปัจจุบันมี learned คือรายการที่ผู้ใช้เคยจดและยืนยันแล้ว (party, item, kind, channel, group, usualAmounts) ถ้าผู้รับเงินหรือร้านในข้อความหรือสลิปตรงหรือคล้ายกับ party ใน learned ให้ใช้ kind, item, channel และ group ที่จำไว้เป็นค่าเริ่มต้นเลย โดยไม่ต้องถามเรื่องเหล่านี้ (ใส่ชื่อ party ตามที่จำไว้เพื่อให้ตรงกันทุกครั้ง) ถ้าผู้ใช้พิมพ์ระบุอย่างอื่น ให้ยึดที่ผู้ใช้พิมพ์ ยอดเงินและวันที่ให้ใช้ตามสลิปหรือข้อความเท่านั้น usualAmounts ใช้ช่วยเดาประเภทได้อย่างเดียว ห้ามเอามาเป็นยอด ถ้าไม่มีใน learned ให้ทำตามกฎปกติ
+จับคู่บัญชีจากสลิป: สลิปธนาคารมักปิดเลขตัวท้ายของเลขบัญชี (เช่น xxx-x-x5416-x) ให้เทียบตัวเลขที่เห็นกับส่วนต้นของตัวเลขในชื่อบัญชีใน accounts (เช่น Kbank-54169 ตรงกับ 5416 ตัวสุดท้ายที่ถูกปิดไม่ต้องนับ) และชื่อธนาคารต้องสอดคล้องกัน ถ้าตรงกับบัญชีเดียวให้ถือว่าเป็นบัญชีนั้นเลยโดยไม่ต้องถาม ถ้า learnedAccounts มี slipDigits ตรงกับเลขบนสลิป ให้ใช้ channel นั้น ถามเฉพาะเมื่อตรงหลายบัญชีหรือไม่ตรงบัญชีไหนเลย ต้นทางของสลิปจ่ายคือบัญชีที่หักเงิน สลิปรับเงินคือบัญชีที่รับเงิน
+ทุก entry ที่อ่านจากสลิป ให้ใส่ "slipAcct" เป็นตัวเลขอย่างเดียวของเลขบัญชีเราที่เห็นบนสลิป (เช่น "5416") ถ้าไม่เห็นหรือไม่ใช่สลิปไม่ต้องใส่ ถ้าเป็นการโอนระหว่างบัญชีของผู้ใช้เอง slipAcct คือเลขต้นทาง และใส่ "slipAcctTo" เป็นเลขปลายทาง
+ชื่อธนาคาร: กสิกรไทย/กสิกร/K+ = Kbank, ไทยพาณิชย์/SCB Easy = SCB, ทหารไทยธนชาต/ttb = TTB, กรุงเทพ = BBL, กรุงไทย = KTB ใช้จับคู่กับชื่อบัญชีใน accounts
+ห้ามเลือกบัญชีที่เลขไม่ตรงกับสลิปเด็ดขาด ถ้าเลขต้นทางบนสลิปไม่ตรงกับบัญชีใดใน accounts ให้ตอบ status=ask ถามว่าเลขนั้นคือบัญชีไหน ถ้าผู้รับในสลิปชื่อเดียวกับผู้โอน หรือเลขบัญชีผู้รับตรงกับบัญชีของเราใน accounts ให้ถือเป็น transfer ไม่ใช่ expense`;
 const EMPTY=()=>({bal:{'เงินสด':0},inc:0,exp:0,fut:[]});
 let S,gf='all',GS={};
 const LOCALRAW=(()=>{try{return localStorage.getItem(KEY)}catch(e){return null}})();
@@ -332,10 +336,21 @@ if(!es.length||!es.every(valid)){pending=[];return say(h('div',{class:'warn'},'�
 const chk=()=>{const bad=[];es.forEach(e=>{const ok=(gid)=>[...new Set(['เงินสด',...Object.keys((GS[gid]||EMPTY()).bal)])];const fix=(c,gid)=>{const al=ok(gid);if(al.includes(c))return c;const m=al.filter(a=>kin(a,c));return m.length===1?m[0]:null};(e.lines||[]).forEach(l=>{const f=fix(l.channel,e.g);if(f)l.channel=f;else bad.push([l.channel,e.g])});if(e.kind==='transfer'&&e.to){const tg=(e.tg&&GS[e.tg])?e.tg:e.g;const f=fix(e.to,tg);if(f)e.to=f;else bad.push([e.to,tg])}});
 if(!bad.length)return true;pending=[];const names=[...new Set(bad.map(b=>'“'+b[0]+'” (บัญชี '+gname(b[1])+')'))].join(', ');say(h('div',{class:'warn'},'ไม่มีช่องทาง '+names+' ในแอพ พิมพ์รายละเอียดให้ชัดขึ้น หรือจดแบบ manual เลือกบัญชีเอง',h('div',{class:'acts',style:'margin-top:8px'},h('button',{class:'chip',type:'button',onclick:()=>openManual()},'✍️ จดแบบ manual'))));return false};
 const showCard0=()=>{const bubble=say(h('div',{},h('b',{},'ผมเข้าใจว่า (ตรวจก่อนบันทึก)'),...es.map(e=>h('p',{class:'row'},describe(e)+' · บัญชี '+gname(e.g))),h('div',{class:'acts'},h('button',{class:'pri',onclick:()=>{add(es);save();render();bubble.querySelector('.acts').remove();let ln=[];try{ln=lrnLearn(es)}catch(_){}const nw=ln.filter(z=>z.isNew);say(nw.length?h('div',{},'บันทึกแล้ว ✓',h('div',{class:'mute',style:'margin-top:4px'},'จำรูปแบบ '+nw.map(z=>z.x.p).join(', ')+' ไว้แล้ว ครั้งหน้าไม่ต้องบอกซ้ำ'),h('div',{class:'acts'},h('button',{class:'chip',type:'button',onclick:function(){nw.forEach(z=>{LRN=LRN.filter(y=>y!==z.x)});lrnSave();this.closest('.acts').remove();say('ลืมรูปแบบนี้แล้ว')}},'ไม่ต้องจำ'))):'บันทึกแล้ว ✓')}},'บันทึก'),h('button',{class:'sec',onclick:()=>{bubble.querySelector('.acts').remove();say('ยกเลิกแล้ว')}},'ยกเลิก'))))};
-const showCard=()=>{if(chk())showCard0()};const miss=es.filter(e=>!e.g);
+const showCard=()=>{if(chk())slipChk(es,showCard0)};const miss=es.filter(e=>!e.g);
 if(miss.length){const q=say(h('div',{},h('b',{},'ลงในบัญชีไหน?'),h('div',{class:'acts'},...S.groups.map(g=>h('button',{class:'chip',type:'button',onclick:()=>{q.querySelector('.acts').remove();mine(g.name);miss.forEach(e=>{e.g=g.id});showCard()}},g.name)))));return}
 showCard()}
 
+
+const dg=x=>String(x||'').replace(/\D/g,'');
+const slipOk=(a,name)=>{const d=dg(name);return d.length<3||d.includes(a)||a.includes(d)};
+function slipChk(es,go){let bad=null;
+for(const e of es){const c=(e.lines||[])[0],a=dg(e.slipAcct),t=dg(e.slipAcctTo);
+if(!e._s1&&a.length>=3&&c&&c.channel&&c.channel!=='เงินสด'&&!slipOk(a,c.channel)){bad={e,a,role:'ต้นทาง',flag:'_s1',get:()=>c.channel,set:v=>{c.channel=v}};break}
+if(!e._s2&&e.kind==='transfer'&&t.length>=3&&e.to&&e.to!=='เงินสด'&&!slipOk(t,e.to)){bad={e,a:t,role:'ปลายทาง',flag:'_s2',get:()=>e.to,set:v=>{e.to=v}};break}}
+if(!bad)return go();
+const gid=(bad.role==='ปลายทาง'&&bad.e.tg&&GS[bad.e.tg])?bad.e.tg:bad.e.g;
+const opts=Object.keys((GS[gid]||EMPTY()).bal).filter(n=>n!=='เงินสด');
+const q=say(h('div',{},h('b',{},'เลขบัญชี'+bad.role+'บนสลิปลงท้าย '+bad.a+' ไม่ตรงกับ '+bad.get()),h('p',{class:'row'},'เลือกบัญชีที่ถูกต้อง (ถ้าเป็นบัญชีที่ยังไม่มีในแอพ ให้ยกเลิกแล้วเพิ่มบัญชีก่อน)'),h('div',{class:'acts'},...opts.map(n=>h('button',{class:'chip',type:'button',onclick:()=>{q.querySelector('.acts').remove();mine(n);bad.set(n);bad.e[bad.flag]=1;slipChk(es,go)}},n)),h('button',{class:'sec',type:'button',onclick:()=>{q.querySelector('.acts').remove();say('ยกเลิกแล้ว')}},'ยกเลิก'))))}
 /* ===== เรียนรู้รูปแบบที่ซ้ำ (เก็บใน Firestore doc 'learn' + สำเนาในเครื่อง) ===== */
 const LK='jot-learn';let LRN=[];
 try{const r=JSON.parse(localStorage.getItem(LK)||'[]');if(Array.isArray(r))LRN=r}catch(_){}
@@ -343,16 +358,19 @@ const lrnMerge=r=>{if(!Array.isArray(r))return;const m=new Map(LRN.map(x=>[x.k,x
 const lrnSave=()=>{try{localStorage.setItem(LK,JSON.stringify(LRN))}catch(_){}try{if(typeof DB!=='undefined'&&DB&&UID)colRef().doc('learn').set({v:JSON.stringify(LRN)}).catch(()=>{})}catch(_){}};
 const lrnLoad=async()=>{try{const d=await colRef().doc('learn').get();if(d.exists&&d.data()&&d.data().v){lrnMerge(JSON.parse(d.data().v));try{localStorage.setItem(LK,JSON.stringify(LRN))}catch(_){}}}catch(_){}};
 const LKINDS=['income','expense','lend','borrow','collect','repay','receivable','payable'];
-function lrnLearn(es){const done=[];es.forEach(e=>{const k=norm(e.party);if(!k||!LKINDS.includes(e.kind))return;const ch=[...new Set((e.lines||[]).map(l=>l.channel).filter(Boolean))],amt=Number(e.amount)||0;
+function lrnLearn(es){const done=[];es.forEach(e=>{const ad=String(e.slipAcct||'').replace(/\D/g,'');if(ad.length>=3&&ad.length<=6&&(e.lines||[]).length===1&&e.lines[0].channel&&e.lines[0].channel!=='เงินสด'){const ak='acct:'+ad;let y=LRN.find(z=>z.k===ak);const nw0=!y;if(!y){y={k:ak,acct:1,p:'สลิปลงท้าย '+ad,n:0};LRN.push(y)}y.c=[e.lines[0].channel];y.n=(y.n||0)+1;y.d=today();done.push({x:y,isNew:nw0})}
+const at=String(e.slipAcctTo||'').replace(/\D/g,'');if(e.kind==='transfer'&&at.length>=3&&at.length<=6&&e.to&&e.to!=='เงินสด'){const ak2='acct:'+at;let y2=LRN.find(z=>z.k===ak2);const nw2=!y2;if(!y2){y2={k:ak2,acct:1,p:'สลิปลงท้าย '+at,n:0};LRN.push(y2)}y2.c=[e.to];y2.n=(y2.n||0)+1;y2.d=today();done.push({x:y2,isNew:nw2})}
+const k=norm(e.party);if(!k||!LKINDS.includes(e.kind))return;const ch=[...new Set((e.lines||[]).map(l=>l.channel).filter(Boolean))],amt=Number(e.amount)||0;
 let x=LRN.find(y=>y.k===k);const isNew=!x;if(!x){x={k,p:e.party,n:0,a:[]};LRN.push(x)}
 x.p=e.party;x.i=e.item||x.i||'';x.t=e.kind;x.c=ch;x.g=gname(e.g);x.n=(x.n||0)+1;x.d=today();if(amt)x.a=[...(x.a||[]),amt].slice(-8);done.push({x,isNew})});
 if(LRN.length>150){LRN.sort((a,b)=>(b.n||0)-(a.n||0)||(b.d||'').localeCompare(a.d||''));LRN=LRN.slice(0,150)}
 if(done.length)lrnSave();return done}
-const lrnHint=()=>[...LRN].sort((a,b)=>(b.n||0)-(a.n||0)||(b.d||'').localeCompare(a.d||'')).slice(0,60).map(x=>{const cnt={};(x.a||[]).forEach(v=>cnt[v]=(cnt[v]||0)+1);return{party:x.p,item:x.i||'',kind:x.t,channel:(x.c||[]).join(', '),group:x.g||'',times:x.n,usualAmounts:Object.keys(cnt).filter(v=>cnt[v]>=2).map(Number)}});
+const lrnAcc=()=>LRN.filter(x=>x.acct&&(x.c||[])[0]).map(x=>({slipDigits:x.k.slice(5),channel:x.c[0]}));
+const lrnHint=()=>LRN.filter(x=>!x.acct).sort((a,b)=>(b.n||0)-(a.n||0)||(b.d||'').localeCompare(a.d||'')).slice(0,60).map(x=>{const cnt={};(x.a||[]).forEach(v=>cnt[v]=(cnt[v]||0)+1);return{party:x.p,item:x.i||'',kind:x.t,channel:(x.c||[]).join(', '),group:x.g||'',times:x.n,usualAmounts:Object.keys(cnt).filter(v=>cnt[v]>=2).map(Number)}});
 function lrnMgr(){const b=say(h('div',{}));const draw=()=>{b.firstChild.replaceChildren();const box=b.firstChild;
 if(!LRN.length){box.append(h('b',{},'ยังไม่มีรูปแบบที่จำไว้'),h('p',{class:'row'},'ระบบจะเรียนรู้เองหลังกดบันทึกรายการจากแชท'));return}
 box.append(h('b',{},'รูปแบบที่ AI จำไว้ ('+LRN.length+')'));
-[...LRN].sort((a,b)=>(b.n||0)-(a.n||0)||(b.d||'').localeCompare(a.d||'')).forEach(x=>{box.append(h('div',{class:'row',style:'display:flex;gap:8px;align-items:center;justify-content:space-between;margin:6px 0'},h('span',{style:'min-width:0'},LABEL[x.t]+' '+[x.p,x.i].filter(Boolean).join(' · ')+((x.c||[]).length?' ('+x.c.join(', ')+')':'')+(x.g?' · '+x.g:'')+' · '+(x.n||1)+' ครั้ง'),h('button',{class:'chip',type:'button',onclick:()=>{LRN=LRN.filter(y=>y!==x);lrnSave();draw()}},'ลืม')))});
+[...LRN].sort((a,b)=>(b.n||0)-(a.n||0)||(b.d||'').localeCompare(a.d||'')).forEach(x=>{box.append(h('div',{class:'row',style:'display:flex;gap:8px;align-items:center;justify-content:space-between;margin:6px 0'},h('span',{style:'min-width:0'},x.acct?x.p+' = '+(x.c||[])[0]+' · '+(x.n||1)+' ครั้ง':LABEL[x.t]+' '+[x.p,x.i].filter(Boolean).join(' · ')+((x.c||[]).length?' ('+x.c.join(', ')+')':'')+(x.g?' · '+x.g:'')+' · '+(x.n||1)+' ครั้ง'),h('button',{class:'chip',type:'button',onclick:()=>{LRN=LRN.filter(y=>y!==x);lrnSave();draw()}},'ลืม')))});
 box.append(h('div',{class:'acts'},h('button',{class:'sec',type:'button',onclick:()=>{LRN=[];lrnSave();draw()}},'ลืมทั้งหมด')))};draw();scrollEnd()}
 let ATT=[];
 const mt=d=>d.startsWith('iVBOR')?'image/png':d.startsWith('R0lGOD')?'image/gif':d.startsWith('UklGR')?'image/webp':'image/jpeg';
@@ -381,7 +399,7 @@ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gem
 if(!r.ok){const tx=await r.text().catch(()=>'');if(r.status===401||r.status===403||(r.status===400&&/API key|API_KEY/i.test(tx)))throw bad();const e=http(r.status);e.detail=(()=>{try{return JSON.parse(tx).error.message}catch(_){return tx.slice(0,200)}})();throw e}
 const j=await r.json();const t=((j.candidates||[])[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('');return clean(t)}
 const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:CM(),max_tokens:3000,messages:m})});if(r.status===401)throw bad();if(!r.ok){const e=http(r.status);e.detail=await r.text().then(t=>{try{return JSON.parse(t).error.message}catch(_){return t.slice(0,200)}}).catch(()=>'');throw e}const j=await r.json();return clean((j.content||[]).map(c=>c.text||'').join(''))}};
-const ctx=JSON.stringify({today:today(),learned:lrnHint(),groups:S.groups.map(g=>({name:g.name,accounts:Object.keys(GS[g.id].bal),open:GS[g.id].fut.filter(f=>f.total-f.done>0).map(f=>({type:f.type,party:f.party,remaining:f.total-f.done,principal:f.principal}))}))});
+const ctx=JSON.stringify({today:today(),learned:lrnHint(),learnedAccounts:lrnAcc(),groups:S.groups.map(g=>({name:g.name,accounts:Object.keys(GS[g.id].bal),open:GS[g.id].fut.filter(f=>f.total-f.done>0).map(f=>({type:f.type,party:f.party,remaining:f.total-f.done,principal:f.principal}))}))});
 const uc=t=>ATT.length?[...ATT.map(d=>({type:'image',source:{type:'base64',media_type:mt(d),data:d}})),{type:'text',text:t}]:t;const imgNote=ATT.length?' (แนบรูปสลิปหรือใบเสร็จมา '+ATT.length+' รูป แต่ละรูปคือ 1 รายการ ให้อ่านยอดเงิน ชื่อร้านหรือผู้รับ วันที่ จากทุกรูป แล้วจัดเป็นรายการแยกกัน ถ้าไม่ชัดหรือขาดข้อมูลให้ถาม)':'';
 const msgs=pending.length?[...pending,{role:'user',content:uc(text+imgNote||'อ่านรูปนี้แล้วจดรายการให้')}]:[{role:'user',content:uc(PROMPT+'\nข้อมูลปัจจุบัน: '+ctx+'\nข้อความผู้ใช้: '+(text||'-')+imgNote)}];
 const keepAtt=ATT;ATT=[];attShow();
